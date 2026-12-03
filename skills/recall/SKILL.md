@@ -1,35 +1,35 @@
 ---
 name: recall
-description: "Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work."
+description: "Reconstruct your recent research context from chat history, git branches/commits, decision logs, experiment outputs, and paper drafts, then return a tight current-state brief. Use for /recall, 'recall my work on X', 'where did I leave off on this experiment', or 'what have we tried for Y'."
 disable-model-invocation: true
 ---
 
 # Recall
 
-**Before you start or resume work, you rebuild the user's recent working context and hand back a tight capsule of where things stand now and what to do next.**
+**Before starting or resuming a research thread, rebuild your recent working context and return a tight brief of where things stand, what has already been tried (including negative results), and what to do next.**
 
 Keep it tight and on-topic. Read only what the in-scope threads need, then stop.
 
-Your context lives in two records. Your own chat history holds what you did and decided. The shared record holds everything that happened around the same code under other names: the symptoms users keep reporting, the fixes that shipped and got reverted, the errors still firing in prod. That second record lives in source control, the issue tracker, chat and issue channels, long-form docs, and error tracking. A feature with a long bug tail keeps most of its story there, so don't reconstruct it from your transcripts alone.
+Your context lives in two records. Your **chat history** holds what you explored, ruled out, and decided. Your **local research record** holds the durable state in the repo: git commits and branches, `decisions.tsv` trails, experiment configs, saved run logs/metrics, SLURM job logs, and paper/LaTeX drafts or notes. Never reconstruct experimental status from chat transcripts alone when actual logs and git state exist on disk.
 
-Transcripts live at `~/.cursor/projects/<slug>/agent-transcripts/<uuid>/<uuid>.jsonl`, where `<slug>` is the workspace path with the leading slash dropped and each "/" turned into "-" (so `/Users/you/proj` becomes `Users-you-proj`). Every line is one chat message.
+Where transcripts exist locally (such as `~/.cursor/projects/<slug>/agent-transcripts/<uuid>/<uuid>.jsonl`, or the harness's session history), keep searches strictly scoped to the active workspace unless asked otherwise.
 
-1. Classify, then route. One specific prior chat to resume is the `session-pickup` playbook, not this. Turning habits into a durable skill is `automate-me`. A human-readable summary of your work is a different task. Recall loads working context across recent chats before you act. If the user already gave you a full state capsule (paths, branch, the change), use it and skip the mining.
-2. Lock the scope before searching. Pin the window ("recent" is a real range, default the last 7 days), the topic if named, and the workspace (default the active one. Never read another project's transcripts without being asked). State the scope back. Never quietly turn "all" into "recent N".
-3. Fan out across your chat history. Spawn parallel subagents on a fast, cheap model, each taking a slice of the corpus. Tell every subagent to order candidates by real modification time (`ls -t`) and never by UUID name, grep the topic first and then read only the matching chats and only their relevant regions, and skip the current chat plus obvious noise (subagent, eval, and test chats). Each returns the same schema, one block per chat: topic, the user's goal, decisions, open threads, struggles and corrections, and artifacts (PRs, tickets, branches), each citing the chat UUID. For one or two chats, skip the fan-out and search directly. The raw transcripts stay in the subagents. The main thread gets only their findings. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
-4. Sweep the shared record whenever the topic names a feature, file, subsystem, area, or bug. This is the default, not a judgment call, and "my work on X" does not exempt it. Spawn one investigator subagent per source, in agent mode because readonly strips MCP access, and ask each "what's the current state, what's been tried and didn't hold, and what are users still reporting". Run them in parallel with the chat-history mining. Null results are findings. Skip an unavailable MCP and say so. Fold what comes back into the brief. Skip this step only for pure activity recall with no named target ("what did I do this week"), where your own history and live state are the entire answer.
-5. Verify against live state. Take the PRs, branches, and tickets that the mining and the sweep surfaced and check them with `git` and `gh`. When the answer hinges on what an agent actually did (the tools it ran, files it read, errors it hit), read the full transcript, not just a trimmed local copy.
-6. Write the brief to the contract below. Group by thread. Stay on the named topic.
+1. **Classify, then route.** Resuming one specific prior chat or branch is the `session-pickup` playbook, not `/recall`. Catching up on only the current chat since your last message is `/ketchup`. If the user already gave a full state capsule (paths, branch, commit, run logs), use it and skip mining.
+2. **Lock the scope before searching.** Pin the time window (default: last 7 days if unspecified), the topic/experiment if named, and the workspace (default: active workspace only). State the scope back. Never silently shrink "all" to "recent N".
+3. **Mine recent chat history.** When local transcripts exist, spawn parallel subagents on a fast model across slices of recent transcripts, ordered by modification time (`ls -t`), grepping the topic first and reading only matching regions while skipping the current chat and subagent chatter. Each returns one compact block per chat: topic, goal, hypotheses tested, decisions/dead ends, open questions, and artifact pointers (commits, branches, configs, log paths), citing the chat UUID. For 1-2 chats, search directly. Keep raw transcripts inside subagents (**guard-the-context-window**). Pick each subagent's reasoning level per the Subagents section of **rstack-mode**.
+4. **Sweep the local research record in parallel.** Whenever the topic names an experiment, method, bug, module, or paper section, check git log/branches/stashes, `decisions.tsv` or `.audit/*.tsv`, relevant configs, saved run logs/summaries, and draft `.tex`/`.md` files. Null results are findings.
+5. **Verify against live disk/git state.** Check every branch, commit SHA, job status, or log file surfaced by mining against real `git` state and actual files on disk. Do not report a run as finished or a metric as verified unless the artifact confirms it.
+6. **Write the brief to the contract below.** Group by thread and stay on the named topic.
 
 ## Output contract
 
-Lead with the capsule, then the thread status, then the problems, then the next move. Deeper detail goes below or gets cut.
+Lead with the capsule, then thread status, then dead ends/problems, then the single next move. Cut deeper detail before cutting threads.
 
-- **Capsule.** At most 5 bullets. What this work is and where it stands overall.
-- **Threads.** One line each, prefixed with exactly one status tag: `[merged #N]`, `[open PR #N]`, `[in flight <branch>]`, `[verified, uncommitted]`, `[reverted #N]`, or `[planned, not started]`. A thread with no tag is not done yet, so tag it.
-- **Problems.** At most 5, the recurring ones. Include the symptoms users keep reporting and any fix that shipped and was reverted, so the next attempt starts where the last one failed.
-- **Next move.** The single most useful next action, concrete.
+- **Capsule.** At most 5 bullets: what this research thread is testing and where it stands overall.
+- **Threads.** One line each, prefixed with exactly one status tag: `[verified <commit>]`, `[running <job/branch>]`, `[in flight <branch>]`, `[uncommitted]`, `[reverted / negative]`, `[in draft]`, or `[planned]`. Tag every thread.
+- **Dead ends and recurring problems.** At most 5: failed hypotheses, silent bugs hit, reverted changes, and open confounders so the next step does not repeat them.
+- **Next move.** One concrete next action (noting whether it is a cheap local check or a gated compute run).
 
-An adjacent feature or ticket stays out unless it blocks this one. When the capsule and thread lines outgrow a screen, cut detail before you cut threads. Write the brief through the **unslop** skill, cite chat findings by UUID and shared-record findings by their source (PR #, ticket ID, chat permalink, error-tracker issue), and sanitize private context before any public output.
+Write through **unslop**, cite chat findings by UUID and disk findings by commit SHA or exact file path.
 
 **Reply:** the brief, to the contract above.

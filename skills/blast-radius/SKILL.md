@@ -1,50 +1,55 @@
 ---
 name: blast-radius
-description: "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you don't trust."
+description: "Find what a change to experiment code, preprocessing, configs, or C++/PyTorch modules could silently break downstream (caches, checkpoints, RNG order, dtypes, eval scripts, baselines), and prove the key safety fact by running real code. Use for /blast-radius, 'what could this break', or auditing a risky diff before trusting results or launching runs."
 disable-model-invocation: true
 ---
 
 # Blast radius
 
-Find what a change breaks somewhere else, before it ships. Use for "blast radius of X", "what could this break", or reviewing a small diff you don't trust yet.
+Find what a change silently breaks outside the diff before you trust new numbers or launch expensive runs.
 
-Companion to `how` and `why`. `how` tells you what the code does. `why` tells you why it's shaped that way. Blast radius tells you what it breaks somewhere else.
+Companion to `how` and `why`. `how` explains what the code does. `why` explains why it is shaped that way. `blast-radius` finds silent downstream breakage that grep misses.
 
-Listing the callers is not the job. The agent can grep those in a second. The job is the breakage grep won't show you.
+Listing callers is not the job. The job is the breakage that never throws an exception and quietly invalidates comparisons, checkpoints, or paper tables.
 
-## Don't trust your own writeup
+## Do not trust your own writeup
 
-A blast-radius writeup that sounds right is worthless. It reads as convincing whether or not it's true. So don't hand back the writeup. Find the one or two facts the whole thing depends on and prove them by running code.
+A blast-radius writeup that sounds plausible is worthless. Find the one or two facts the change's safety depends on and prove them by running code.
 
 ### How sure are you
 
-For each fact the change's safety depends on, get it as far down this list as is cheap, and say where it stopped.
+For each safety-critical fact, push it as far down this ladder as is cheap, and state where you stopped:
 
 1. You said so. Worthless on its own.
-2. You pointed at the line. A real `file:line`, or the library's own source.
-3. You showed the bad case can't happen. You walked the failure step by step and it doesn't reach.
-4. You ran it. A script or test that calls the real code and fails loud if you're wrong.
-5. You reproduced it in the running app.
+2. You pointed at the line (`file:line` or installed library source).
+3. You walked the failure path step by step and showed it cannot reach.
+4. You ran it. A small script or test exercises the real code and fails loud if you are wrong.
+5. You verified it end-to-end on the real pipeline, checkpoint, or dataset slice.
 
-Step 4 is usually one small script that imports the same library the app ships and calls the exact function you're worried about.
+Step 4 is usually a short local script that loads the real config, model, checkpoint, or C++ extension and checks exact outputs.
 
 ## Steps
 
-1. Read the change. The diff, the symbols it adds, changes, and deletes, and what it now does differently, including the part the diff doesn't spell out. Pull the PR and its commits.
-2. Find the one fact it's safe because of. Most changes that look risky are safe because of a single fact, like "this call only drops already-dead cache entries and does nothing else". Find that fact. If it holds, most risky cases are cleared at once. Spend your time here, not on a long list of maybes.
-3. Look where grep stops. Read the source of the library you call, and check its pinned version and any local patch. Work out when things run: microtasks, unmount and teardown, Solid versus React. Follow what a symbol search misses: the JSON an API returns, a DB column, a wire format, another language reading the same bytes, a feature flag, code three hops downstream.
-4. Be honest about each risk. Give it a real chance of happening and a real cost if it does. Keep the risks you confirmed. List the ones you checked and cleared separately. Cite a real `file:line`, a search that finds nothing is still an answer, and never make up a caller or an API.
-5. Prove the one fact. Write a script or test that runs the real code, run it, and paste what happened.
-6. For a big or wide change, run it as an `arena`. Ask more than one model the same question and merge the answers. Different models catch different real bugs.
+1. **Read the full change.** Inspect the diff, changed/deleted symbols, config defaults, and implicit side effects (order of operations, dtype promotion, state mutations).
+2. **Find the one fact safety depends on.** Most risky-looking changes are safe because of a single invariant (for example, "the refactored collate function produces bitwise-identical padded tensors and masks for every batch length"). Identify that fact first and spend your effort proving or refuting it.
+3. **Hunt where grep stops.** Check research failure surfaces that symbol search misses:
+   - **Cached artifacts and checkpoints:** serialized tensors, token caches, preprocessed datasets, state_dict keys, buffer shapes, or binary C++ layouts written by older commits.
+   - **RNG and determinism:** changes in random call order, worker seeding, or data shuffling that silently alter trajectories or split assignments.
+   - **Tensor semantics:** implicit broadcasting, silent dtype casts (`fp32` -> `bf16` or `int64` -> `int32`), reduction axis/mean-vs-sum changes, contiguous/stride assumptions in C++/CUDA extensions.
+   - **Evaluation and baseline parity:** shared helpers called by both your method and baselines, metric aggregation, train/val/test split boundaries, plotting/table scripts reading log column names.
+   - **External dependencies:** pinned PyTorch/CUDA/NumPy/library behavior in the actual installed environment.
+4. **Be honest about each risk.** Estimate likelihood and impact (wrong paper number vs loud crash). Keep confirmed risks; list checked-and-cleared items separately with `file:line` citations. Never invent a caller or API.
+5. **Prove the key fact by running code.** Write and run a small local check against the real code/data/checkpoint and paste its output verbatim.
+6. **Fan out for wide changes.** For a sweeping pipeline change, run it as an `arena` across models so different models catch different blind spots.
 
 ## What to hand back
 
-- **What it does.** What changed, including the part that isn't obvious.
-- **The one fact it's safe because of.** State it, say which step you got it to, and show the proof. If you couldn't prove it, write unproven.
-- **Risks.** Each names how it breaks, the `file:line`, how likely and how bad, and how to check. Paste the proof for the ones that matter.
-- **Cleared.** What you checked and why it's fine.
-- **Before you merge.** The cheapest test or repro that catches the real bug, including the script you wrote.
+- **What it does.** What changed, including implicit behavioral effects.
+- **The one fact it is safe because of.** State it, report how far down the 1-5 ladder you proved it, and paste the proof (or mark it **unproven**).
+- **Confirmed risks.** How each breaks, `file:line`, likelihood and impact (including whether prior checkpoints/results are invalidated), and proof or check command.
+- **Cleared.** What you checked and why it is safe.
+- **Before launching runs / trusting results.** The cheapest executable check or assertion that guards the real risk, including any script you wrote.
 
-Write it through `unslop`, cite real code, and strip anything private before it goes anywhere public.
+Write through `unslop` and cite real files and outputs.
 
-**Reply:** the writeup above, with the one safety fact either proven or marked unproven.
+**Reply:** the writeup above, with the key safety fact either proven or marked unproven.

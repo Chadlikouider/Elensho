@@ -1,70 +1,46 @@
 ---
 name: technical-writing
-description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
+description: "Academic CS writing standard for papers (LaTeX), abstracts, method and evaluation sections, figure and table captions, rebuttals, talks, thesis chapters, and experiment notes. Sharpens claims, tightens prose, aligns notation with code, and enforces evidence-backed scoping. Use for /technical-writing or when drafting or revising academic text."
 disable-model-invocation: true
 ---
 
-# Technical writing
+# Technical writing (academic CS)
 
-Write so a tired engineer understands on the first read.
+Write so a busy, sceptical reviewer understands your claim, method, and evidence on the first read.
 
-- Cut every word that does no work.
-- Use the short, everyday word: "use", not "utilize".
-- When a rule makes a sentence worse, fix the sentence another way or leave it alone.
-- Write the real symbol, file, flag, or command name, not a synonym or a description of it.
-- Don't invent jargon. Use the words a developer would say out loud. Say what a named pattern means the first time.
+- Cut every word that carries no technical or logical weight.
+- Prefer plain, exact English over ornate phrasing ("use", not "utilize"; "shows", not "demonstrates a compelling ability to").
+- Separate **observation** (what the numbers or proofs show) from **hypothesis** (why you think it happens) and **claim** (what you argue follows). Never blur them in the same sentence.
+- When a rule makes a mathematical or technical sentence less exact, keep exactness and fix clarity another way.
 
-## Vary the rhythm
+## Match the deliverable
 
-- Mix sentence lengths. Split the sentence that carries two thoughts. Keep the long sentence that carries one.
-- Have a view in explanation. Keep reference dry.
-- Be specific. Not "schema changes can cause issues" but "a column rename fails the build".
+Pick the section or artifact first; each has a distinct job.
 
-## Pick the mode first (Diátaxis)
+- **Abstract & Introduction.** State the problem, why existing approaches fall short (mechanically, not vaguely), your concrete idea, and the main quantitative/theoretical result with exact scope. Every contribution bullet must map to a section, theorem, or table later in the paper.
+- **Method / Design.** Lead with the core abstraction or invariant, then formalize. Define every symbol at first use and keep one symbol per quantity throughout the paper, appendix, and code. State assumptions explicitly before theorems or algorithm boxes.
+- **Evaluation / Experiments.** Open each subsection with the research question it answers. State dataset/workload, baselines, hardware, compute budget, and seed/trial count before interpreting numbers. Report variance (std, IQR, or CI) alongside point estimates and explain anomalies or negative results instead of hiding them.
+- **Figures & Tables (self-contained).** A reader skimming only figures and tables must grasp the takeaway. Every caption states: what is plotted/measured, key experimental conditions (dataset, metric direction `$\uparrow$`/`$\downarrow$`, seed count, error-bar meaning), and the main takeaway in one sentence.
+- **Limitations & Threats to Validity.** Name concrete failure regimes, scaling bottlenecks, and experimental assumptions (single hardware family, synthetic workload, dataset bias). Honest scoping strengthens credibility more than defensive hedging.
+- **Rebuttals & Reviews.** Lead with a direct answer to each reviewer concern. Cite exact new experiments (with seed spread), section/line edits, or clarifications. Stay matter-of-fact; never be defensive or sycophantic.
+- **Talks & Slides.** One claim per slide. Replace prose paragraphs with the minimum equation, diagram, or plot that carries the point.
 
-One document, one mode. Don't mix modes. Split and link instead.
+## Sentence-level discipline
 
-- **Tutorial: learning by doing.** Say what the learner will build. Every step produces a visible result, and you say what they should see. Explanation gets one clause and a link.
-- **How-to: steps to a goal.** Solve the reader's problem. Assume competence. Action only. Allow forks. Name the guide by the task.
-- **Reference: facts for lookup.** Only describe. Be dry, complete, and sure. Mirror the structure of the thing described.
-- **Explanation: understanding and why.** One bounded topic. Give context: design decisions, history, constraints, alternatives. Opinion is allowed here and nowhere else.
+- **Claim-first paragraphs.** Put the topic claim or finding in the first sentence; follow with evidence, mechanism, and qualification. Do not build suspense toward a reveal at the end of a paragraph.
+- **One thought per sentence.** Split dense multi-clause sentences (especially past ~25 words) unless mathematical phrasing genuinely requires it.
+- **Zero ambiguity.** Place "only" and "not" next to the exact word they modify. Never leave a bare "this", "it", or "which" pointing vaguely at an entire preceding clause ("this reduces latency" -> "this caching step reduces latency").
+- **Consistent naming.** Call each method, baseline, metric, and component by one exact name everywhere in text, tables, figures, and LaTeX macros.
+- **Quantify instead of hand-waving.** Replace "significantly faster", "vastly improves", or "minimal overhead" with the exact number, spread, and baseline ("reduces p99 latency by 23% +- 2% over Baseline X at batch size 32"). Reserve "statistically significant" strictly for an explicit statistical test.
+- **No hype or filler.** Delete "novel", "state-of-the-art" (unless backed by an explicit comparison), "in recent years", "it is worth noting that", and empty throat-clearing openers.
 
-## Write sentences to the reader (Google developer style)
+## Evidence and code alignment (LaTeX & repo)
 
-- Talk to the reader as "you", in the present tense.
-- Say who does what. Passive is fine only when the actor is unknown or beside the point.
-- Write instructions as commands. Put the condition before the instruction and the common case first.
-- No buzzwords, no figurative language, no "please", and never "simply", "easy", or "quickly" in a procedure.
-- Don't pre-announce, and don't start consecutive sentences with the same phrase.
-- Link with words that say where the link goes.
-- Headings carry the point, in sentence case. One h1 per page, no skipped levels.
-- Numbered lists for sequences, bullets for everything else. Introduce a list with a complete sentence. Keep items parallel.
-- Code goes in code font. UI elements go in bold. Use serial commas. Drop "etc.".
+- **Trace every number.** Every metric, parameter count, ablation entry, and speedup in `.tex` tables or prose must trace to a real commit SHA, config, seed set, and saved log. Flag any number whose source log is missing.
+- **Match notation to code.** Check that equations, loss reductions (`mean` vs `sum`), hyperparameters, and algorithm steps in LaTeX match the paper-grade implementation verbatim.
+- **LaTeX hygiene.** Keep one sentence per line in `.tex` files so git diffs stay clean. Use `\label`/`\ref` (or `\cref`), `booktabs` (`\toprule`, `\midrule`, `\bottomrule`) for tables, consistent units/decimal places per column, and bolding only for results that actually clear variance overlap.
 
-## Make statements load one at a time (STE rules)
+## Voice and cleanup
 
-- One instruction per sentence. One thought per sentence everywhere else.
-- Split instructions longer than about 20 words and other sentences longer than about 25.
-- Put the warning or condition before the step it guards.
-- Keep "the" and "a".
-- Give each word one meaning, and pick one word per action.
-- Write procedures as direct commands, never as narration and never in the passive.
-- Avoid "-ing" words where you can.
-
-## Leave no sentence open to two readings (Global English)
-
-- Keep words like "only" and "not" next to the word they change.
-- Break up long noun strings.
-- Make every "it", "they", and "this" point at one obvious thing. Never use "this" or "which" to point at a whole clause.
-- Don't drop verbs, or the small words that show structure, such as "that".
-- Repeat the article in a series when it prevents a misread. Say which parts "and" or "or" joins.
-- Use periods, not semicolons or em dashes. No slashes, and no "(s)". Make text in parentheses a full grammatical unit.
-- Call each thing by one name, everywhere.
-- Skip idioms, colloquialisms, Latin abbreviations, and metaphors.
-
-## Voice and repo specifics
-
-- Apply the **unslop** skill to every doc this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
-- PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
-- Product UI strings are not documentation. Use your product's copy guidelines for those.
-- Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.
+- Apply the **unslop** skill to every draft, caption, rebuttal, and commit message this skill touches. That skill owns the AI-tell catalog (filler vocabulary, forced triplets, em dashes, vague attributions, generic closers).
+- Keep commit messages and experiment notes under the same clarity rules: state what changed, why, and the exact verification or run evidence.
