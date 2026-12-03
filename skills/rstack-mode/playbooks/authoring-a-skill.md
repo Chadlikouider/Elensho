@@ -2,11 +2,11 @@
 
 **You own the skill's voice.**
 
-1. Use the **create-skill** skill (Cursor's built-in for authoring SKILL.md files).
-2. Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.
-3. Test cases if structural. Skip if subjective.
-4. Run **Opening a PR**.
+1. Follow the Agent Skills `SKILL.md` format (YAML frontmatter with `name` and a crisp trigger `description` written in the research terms the user would actually say). Use the harness's skill-authoring helper when available.
+2. Validate the skill: frontmatter parses cleanly, referenced files exist, cross-skill links resolve, and no deleted skill or playbook names appear.
+3. Add or run test checks if the skill includes executable scripts or structural rules; skip if purely subjective.
+4. Commit the change cleanly in its own commit rather than mixing it into unrelated experiment code.
 
-When in doubt, delete. Keep only prose that changes a decision. Tell it to do the thing and skip the reason. Explain only when the rule is confusing without one. Match tone to scope. Point at structural sources (types, READMEs, config) per the **encode-lessons-in-structure** principle skill. Delegate to other skills by path. Don't restate. A workflow you keep hitting but isn't captured → propose a new skill.
+When in doubt, delete. Keep only prose that changes a decision. Tell the agent what to do and skip boilerplate justification; explain only when a rule would be misapplied without a reason. Point at structural sources (configs, schemas, scripts) per **principle-encode-lessons-in-structure**. Delegate to other skills by name or path instead of restating them. When you keep hitting a research workflow that no skill covers, propose a new skill.
 
-**Reply:** summary of the skill, key design decisions, validation notes.
+**Reply:** summary of the skill, key design decisions, validation notes, and commit SHA.

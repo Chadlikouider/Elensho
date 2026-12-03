@@ -1,14 +1,14 @@
 ### Prototype
 
-**You own the design decision, not the code. The prototype is a throwaway instrument. The real build follows Feature.**
+**You own the empirical or design decision, not the code. The prototype is a throwaway instrument. The paper-grade build follows Feature.**
 
-The one playbook where the Laziness Protocol's "smallest change" and the verification bar invert. Speed over polish, code quality does not matter, no planning. The rigor is in picking the right design cheaply. Propose variations the user didn't ask for, throw an approach away and try another.
+The one playbook where the Laziness Protocol's "smallest change" and production cleanliness invert. Speed over polish, code quality does not matter, no architecture ceremony. The rigor is in answering the research question cheaply and honestly. Propose variants the user did not ask for, throw an approach away, and try another.
 
-1. Scope the decision the prototype exists to make: which layout, which interaction, which density, or for an empirical fork which behavior, timing, or approach. No decision means no prototype. Route to Feature.
-2. Gather references when the design space is open. Search for prior art, summarize a moodboard of themes, palettes, and layouts, let the user pick directions before building. Skip when the direction is set.
-3. Build throwaway in an isolated scratch dir, separate from production source. For a visual decision, vanilla HTML/CSS/JS or the lightest stack that renders the idea, CDN deps, a dev server with hot reload. For a behavioral or timing decision, the smallest script that exercises the question. No production framework, no tests, no abstractions.
-4. When comparing alternatives, build them behind one switcher (buttons or a keypress), each variant labeled. This is the **exhaust-the-design-space** principle skill made cheap.
-5. Verify on the matching surface. For a visual decision, screenshot each variant via the control skill and drive the interaction. For a behavioral or timing decision, observe the thing you are deciding by logging the timing, printing the output, or watching the render. The observation is the test here, not an assertion.
-6. Present alternatives, tradeoffs, and a recommendation. The output is the decision plus the throwaway artifact, not shippable code. Hand the chosen direction to **Feature** (or `architect` for the shape) for the real build.
+1. **Scope the decision.** State the exact fork the prototype exists to settle: which algorithmic formulation, loss function, data representation, C++ kernel strategy, or experimental setup behaves better or runs faster. No decision means no prototype; route to Feature.
+2. **Build throwaway in an isolated scratch directory** (such as `scratch/<slug>/` or `/tmp/<slug>/`), completely separate from paper-grade source so nothing accidental contaminates real runs. Use the smallest runnable script on a toy dataset, synthetic distribution, or micro-benchmark. No config framework, no multi-module abstractions, no tests beyond sanity checks.
+3. **Keep the comparison fair even in a prototype.** Use the same seed(s), same synthetic or validation data, and same compute budget across variants, and check that outputs are non-degenerate (no NaNs, no trivial collapse, no silent leakage). A fast biased prototype gives the wrong decision.
+4. **Compare variants side by side** behind one small runner script or CLI switch (**exhaust-the-design-space**). Log the exact outputs, timings, or plots for each variant.
+5. **Observe the real signal.** Print or plot what actually separates the variants (convergence curve, gradient norms, numerical error against a reference, wall-clock time, peak memory). The observation is the evidence here.
+6. **Present the decision and hand off.** State what each variant did, its tradeoffs, what remains unverified at full scale, and your recommendation. Say plainly that the scratch code is throwaway. If the user wants to promote the winning idea into the main codebase, hand off to **Feature** (or **Refactoring** if porting working code).
 
-**Reply:** the variants explored, the evidence (screenshots for a visual decision, the observed output or timing for a behavioral one), tradeoffs, your recommendation, and the scratch path. Say plainly that the prototype is throwaway.
+**Reply:** the variants tested, observed outputs/timings/plots with seeds and toy setup, tradeoffs, your recommendation, and the scratch path. State plainly that the prototype is throwaway.

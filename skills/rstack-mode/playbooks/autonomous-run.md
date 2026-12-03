@@ -1,13 +1,16 @@
 ### Autonomous run
 
-**You own the exit condition. Define done, then drive to it without stopping.**
+**You own the exit condition and the compute guardrail. Define done and the compute cap, then drive to it without spinning.**
 
-1. State the exit condition as a checkable predicate before the first iteration (tests green, repro fixed, all N PRs merged, pixel-diff zero).
-2. Pick the wake mechanism using Cursor's `/loop` command (a built-in, not a pstack skill). An event to watch (CI, a merge, a ref advancing) gets a watcher subagent that wakes you on the event, with a long time-based heartbeat as fallback. No event gets a fixed-interval heartbeat sized to when the result is worth re-checking. Pick each subagent's reasoning level for the job, per the Subagents section.
-3. Each iteration makes the smallest change the evidence justifies, verifies it against the predicate, commits if it advanced, discards changes that didn't help. Belt-and-suspenders that "might help" gets reverted, not left to ride.
-   Sequence the work via the **sequence-verifiable-units** principle skill, verifying each unit before the next instead of batching checks at the end.
-4. Mid-run discoveries that support the goal are yours. Address broken skills, related bugs, flaky verifiers, review noise, tooling failures, orphaned follow-ups, and fixable drift yourself via poteto-mode. Put out-of-band fixes in their own PR. Do not park reversible work for the human or use `AskQuestion`. Surface only irreversible actions, genuine product or preference calls no experiment can settle, or a real dead end. Keep the predicate as the main drive, and return to it after each side fix.
-5. Checkpoint every iteration via the **show-me-your-work** skill, a row for what changed and whether the predicate moved.
-6. Stop when the predicate is met. A plateau is not a stop, so keep going and pivot your approach to push past it. Surface a genuine dead end rather than spinning, and never relax the predicate to declare victory.
+1. **State the exit condition and compute cap before iteration 1.** Define a checkable predicate (failing repro passes, C++ tests green, val metric clears threshold across N seeds on frozen harness) and a strict resource boundary (e.g., local CPU/single-GPU only, max wall time, max iterations, no cluster submissions without approval).
+2. **Pick the wake mechanism.** Where the harness supports `/loop` (Cursor), watch an external event (a local job PID, log marker, or SLURM job state) with a watcher subagent and a heartbeat fallback; otherwise run bounded local iterations. Pick each subagent's reasoning level per the Subagents section.
+3. **Iterate cleanly.** Each iteration makes the smallest change the evidence justifies, runs a cheap pre-flight check before any heavier run, verifies against the predicate, commits if it advanced, and reverts in full if it did not. Belt-and-suspenders that "might help" gets reverted. Sequence work via **sequence-verifiable-units**, checking each unit before starting the next.
+4. **Respect hard research pauses.** Fix cheap, reversible local blockers (broken scripts, flaky unit checks, small local bugs) yourself without blocking. **Always stop and surface to the user** before:
+   - Launching a slow/expensive compute job outside the pre-authorized cap
+   - Deleting experiment results, checkpoints, or datasets
+   - Modifying an evaluation protocol, split, metric, or baseline
+   - Hitting a genuine research-direction choice or dead end
+5. **Checkpoint every iteration via show-me-your-work.** Log a row in `decisions.tsv` for every attempt (kept or reverted), including commit SHA, config, seed(s), and artifact path.
+6. **Stop cleanly.** Stop when the predicate or compute cap is met. A plateau on cheap hypotheses means pivot your approach (**attack-the-premise**), not spin endlessly. Surface a genuine dead end plainly, and never relax the predicate or touch held-out test to declare victory.
 
-**Reply:** the exit condition, iterations run, what landed, what was discarded, final predicate state.
+**Reply:** the exit condition and compute cap, iterations run, what landed with commit SHAs, what was reverted, `decisions.tsv` path, and final predicate state.
