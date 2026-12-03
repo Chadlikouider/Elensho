@@ -11,8 +11,9 @@
 	"license": "MIT",
 	"logo": "assets/logo.png",
 	"keywords": [
-		"pstack",
-		"lab-mode",
+		"rstack",
+		"rstack-mode",
+		"research",
 		"workflow",
 		"principles",
 		"agent-style",
