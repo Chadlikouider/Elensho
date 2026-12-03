@@ -1,51 +1,48 @@
 # Word the prompt
 
-A prompt states the intent and the check for done. The playbook supplies the steps, so a few plain sentences beat a spec.
+A prompt states the research goal, the lifecycle (exploratory or paper-grade), and the check for done. The playbook supplies the steps, so a few plain sentences beat a long spec.
 
 ## Put in
 
-- The goal. Say what is wrong or what the user wants.
-- The done check. It can pass or fail. "Make it better" and a duration are not checks.
-- The proof to show. Ask for the real command output, a video of the flow, the stored value, or a before and after number.
-- What the user already knows. A symptom, a repro step, a log, or a link saves the agent a search.
-- The real constraints. "repro first", "don't change any code yet", "zero behavior change", and "let me review before proceeding" each change what the agent does.
+- The goal. Say what hypothesis you are testing, what bug you see, or what claim you need to verify.
+- The lifecycle. Say "exploratory, scratch" for quick probes or "paper-grade" for code behind reported numbers.
+- The done check. Make it pass or fail. "Improve accuracy" and a wall-clock duration are not checks. "Beat baseline on val across 3 seeds with test untouched" or "repro matches reference within 1e-5" are checks.
+- The proof to show. Ask for the real command output, per-seed metrics with spread, profiler summary, diff of outputs, or plot path.
+- What you already know. A stack trace, SLURM job ID, loss log path, commit SHA, or config path saves a search.
+- Real constraints. "Repro on CPU with 2 batches first", "do not submit SLURM jobs without asking", "do not touch the eval split", and "zero numerical change" each change what the agent does.
 
 ## Leave out
 
-- The how. Say what to achieve, and leave the agent room to find a better way.
-- A list of skills or steps. A hand-written order drops or reorders steps the playbook keeps. Name a skill only to override one choice.
-- The user's theory of the cause, until the agent restates the problem. A stated guess narrows the search.
+- The how. State the requirement and leave the agent room to find a simpler mechanism.
+- A hand-ordered list of skills. Let `/rstack-mode` pick the playbook; name a skill only to override one step.
+- Your pet theory of a bug before the agent restates the symptom. A stated guess narrows debugging too early.
 
 ## Load the context first
 
-- For a noisy report, ask the agent to restate the underlying issue in its own words and in plain English before it does anything else. A misreading shows up before any code exists.
-- In a fresh chat, `/recall` earlier work on the topic. Old chats hold context that the new agent lacks.
-- Before a change to unfamiliar code, ask `/how` for the mechanics and `/why` for the reasons. An agent with no traced model fixes the symptom at the first plausible spot.
-- Ask `/teach` to make the case for a choice, as in "convince me it fixes the cause and not the symptom". A case is easier to check than a summary.
+- For a tangled bug or paper critique, ask `/in-your-own-words` before touching code.
+- In a fresh chat, run `/recall` on the experiment or topic so you do not re-run dead ends.
+- Before modifying an unfamiliar baseline or C++/CUDA kernel, ask `/how` for mechanics and `/why` for the commit and config history.
+- Ask `/teach` to make the case for an algorithm or fix ("convince me this fixes the gradient mismatch and not just the symptom").
 
-## Design before the plan
+## Prototype before committing
 
-- Never take the first design. Ask for prototypes of a few options, with screenshots or videos for UI, and pick from the evidence.
-- Let prototypes answer the open questions. Don't review an abstract plan adversarially, because reviewers invent risks that never happen.
-- For a shared package or API, ask for the README or a tutorial first, then work back to the code. The doc becomes the target the agent checks itself against.
-- Ask for the plan only after the design is settled. Each step of the plan ends in a check.
+- For an open modeling or algorithmic fork, ask for 2-3 cheap prototypes on a toy dataset or synthetic case before building the full pipeline.
+- Settle empirical questions with a small run rather than debating them in the abstract.
+- Ask for a multi-phase plan only after the core design and baseline harness are pinned.
 
 ## Follow up short
 
-- "do it", "continue", and "keep going until done" are whole prompts once the chat holds the task.
-- Start with "new task" when the subject changes. Otherwise the mode treats the message as the next step.
+- "do it", "continue", and "keep going on local checks" work once the chat holds the task.
+- Start with "new task" when switching topics so the mode picks a fresh playbook.
 
 ## Before stepping away
 
-- Say "im going to bed" or "im stepping away" so the agent stops asking.
-- Write done as checks every iteration can run, and give `/loop` that predicate.
-- Ask for a fresh worktree off a named base.
-- Pre-answer what the agent would stop for, such as "don't ask me before committing".
-- Ask for a decision log to audit later.
-- Give an exit: "if you're truly stuck after a few hours, stop and write up why".
+- Give an explicit compute cap ("local CPU/single-GPU checks only, no cluster jobs, stop before launching the 5-seed sweep").
+- Write done as a checkable predicate and ask for a `decisions.tsv` log via `/show-me-your-work`.
+- Name the exit condition ("if 5 hypotheses fail to beat baseline on val, stop and summarize what we ruled out").
 
 ## Steer in one line
 
-- Restate the goal: "i said the goal is to repro. i did not ask for a fix yet."
-- Name the principle: "apply prove it works. show me the real output, not the build log."
-- A principle name works because the agent already read the rule. Its reply names the decision the rule changed.
+- Restate the boundary: "exploratory only, put this in `scratch/` and do not touch the training pipeline."
+- Name the principle: "apply explain the number. show the profile and 3-seed spread before calling this faster."
+- Demand real verification: "apply prove it works. show the actual eval output, not just that the script exited 0."
