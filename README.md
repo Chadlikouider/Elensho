@@ -36,7 +36,7 @@ On Cursor, run `/setup-rstack` once to configure per-role models and your reason
 - **Entry mode:** `/rstack-mode` (routes delegated steps to `agents/lab-agent.md`), `/rstack-help`, and `/setup-rstack`.
 - **14 Playbooks** (`skills/rstack-mode/playbooks/`): `investigation`, `bug-fix`, `perf-issue`, `hillclimb`, `runtime-forensics`, `trace-forensics`, `feature`, `refactoring`, `prototype`, `authoring-a-skill`, `autonomous-run`, `session-pickup`, `pause-safely`, `multi-phase-plan`.
 - **21 Workflow & Utility Skills:** `architect`, `arena`, `benchmark-checklist`, `blast-radius`, `bro`, `correct`, `figure-it-out`, `how`, `in-your-own-words`, `interrogate`, `recall`, `reflect`, `reframe`, `sharpen`, `show-me-your-work`, `swarm`, `tdd`, `teach`, `technical-writing`, `unslop`, `why`.
-- **20 Principles** (`skills/principle-*/`): core design, architecture, verification, delegation, and meta principles indexed directly inside `/rstack-mode`.
+- **19 Principles** (`skills/principle-*/`): core design, architecture, verification, delegation, and meta principles indexed directly inside `/rstack-mode`.
 
 See [`CHANGES.md`](./CHANGES.md) for the full file-by-file record of what was kept, rewritten, renamed, or deleted from upstream `pstack`.
 

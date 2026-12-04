@@ -51,7 +51,6 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 - **Model the Domain.** Writing stateful logic, or code that branches heavily on config flags or repeats shape assumptions across files. Encode the domain in a structure (typed config, state machine, registry, boundary, the right container) instead of scattered conditionals.
 - **Type System Discipline.** Designing types or signatures in any typed code (C++, typed Python, schemas). Make illegal states unrepresentable, brand semantic primitives, parse external configs and data at boundaries.
-- **Make Operations Idempotent.** Designing training loops, checkpointing, data preprocessing, or SLURM jobs that run amid preemptions, crashes, and retries. Converge to the same end state with atomic writes.
 - **Separate Before Serializing Shared State.** Concurrent jobs or workers might write the same output dir, checkpoint path, cache file, or git worktree. Give each run its own isolated directory first.
 
 **Verification**

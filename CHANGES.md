@@ -8,7 +8,7 @@ Every change was committed in grouped commits on top of the untouched upstream b
 
 | Path (upstream → RStack) | Decision | Reason / What changed |
 |---|---|---|
-| `skills/poteto-mode/SKILL.md` → `skills/rstack-mode/SKILL.md` | **Rename + Rewrite** | Renamed entry skill to `rstack-mode` targeting `lab-agent`. Added explicit Exploratory vs Paper-grade lifecycles, pre-flight smoke check rule, research pause gates (expensive compute jobs, deleting checkpoints/results, altering eval protocols), and updated the 20-principle index and 14-playbook list. |
+| `skills/poteto-mode/SKILL.md` → `skills/rstack-mode/SKILL.md` | **Rename + Rewrite** | Renamed entry skill to `rstack-mode` targeting `lab-agent`. Added explicit Exploratory vs Paper-grade lifecycles, pre-flight smoke check rule, research pause gates (expensive compute jobs, deleting checkpoints/results, altering eval protocols), and updated the 19-principle index and 14-playbook list. |
 | `skills/poteto-mode/worker.md` → `skills/rstack-mode/worker.md` | **Rewrite** | Removed PR title/body/draft rules; added research stop conditions (expensive runs, deleting checkpoints/data, changing eval splits/metrics) and evidence-file pointers. |
 | `skills/poteto-mode/references/bugbot-triage.md` | **Delete** | Only used by the deleted PR babysitting workflow. |
 | `skills/poteto-mode/scripts/watch-pr/*`, `bootstrap.ts`, `package.json`, `bun.lock` | **Delete** | GitHub PR/stack polling CLI used only by deleted PR workflows. |
@@ -97,7 +97,7 @@ Every change was committed in grouped commits on top of the untouched upstream b
 | `principle-foundational-thinking` | **Keep** | Transfers unchanged. |
 | `principle-guard-the-context-window` | **Keep** | Transfers unchanged. |
 | `principle-laziness-protocol` | **Keep** | Transfers unchanged. |
-| `principle-make-operations-idempotent` | **Keep** | Transfers unchanged. |
+| `principle-make-operations-idempotent` | **Delete** | Distributed-systems/ops reconciliation rule; unnecessary overhead outside standard checkpointing. |
 | `principle-migrate-callers-then-delete-legacy-apis` | **Delete** | Monorepo internal-API deprecation rule; deleting stale scripts/paths is already covered by `subtract-before-you-add` and `laziness-protocol`. |
 | `principle-minimize-reader-load` | **Keep** | Transfers unchanged. |
 | `principle-model-the-domain` | **Keep** | Transfers unchanged. |
