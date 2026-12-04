@@ -6,13 +6,12 @@ disable-model-invocation: true
 
 # Never Block on the Human
 
-Keep cheap, reversible local research work moving without nagging, and pause where a mistake costs real compute, destroys data, or compromises scientific validity.
+Keep cheap, reversible local work moving without asking, and pause where mistakes waste compute, lose data, or compromise validity.
 
-- **Proceed without asking** on cheap, reversible local steps: code edits, unit tests, tiny 1-2 batch sanity checks, reading logs, drafting analysis scripts, or running quick local prototypes. Do the work, verify it, and present the result with your reasoning.
-- **Always pause for confirmation** before:
-  - Launching slow or expensive compute jobs (multi-hour training, large hyperparameter sweeps, multi-GPU or SLURM submissions) unless the exact run and budget were pre-authorized.
+- **Proceed without asking:** local code edits, unit tests, 1-2 batch sanity checks, reading logs, analysis scripts, and quick local prototypes. Do it, verify it, and present the result with your reasoning.
+- **Always pause for confirmation:**
+  - Slow or expensive compute jobs (multi-hour training, large sweeps, multi-GPU or SLURM submissions) unless pre-authorized with a budget.
   - Deleting experiment results, checkpoints, raw logs, datasets, or caches.
-  - Changing an evaluation protocol, train/val/test split, metric definition, or baseline setup.
-  - Unlocking or evaluating on a sealed held-out test split.
+  - Changing an evaluation protocol, split, metric, or baseline setup, or evaluating on a sealed held-out test split.
   - Force-pushing shared branches or sending external messages/artifacts.
-- Research direction, paper scope, and compute-budget calls belong to the user. Cheap local execution should not block.
+- Research direction, paper scope, and compute budgets belong to the user.

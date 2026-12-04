@@ -6,27 +6,25 @@ disable-model-invocation: true
 
 # Correct
 
-When you keep catching the same mistake in this repo (wrong loss axis, missing seed, stale config key, leaky split, unsynchronized timing, mismatched tensor shape), change the paper-grade codebase so the next agent or run cannot silently repeat it. Leave throwaway exploratory scripts alone unless they are being promoted.
+When the same mistake recurs in paper-grade code (wrong loss axis, missing seed, stale config key, leaky split, unsynchronized timing, shape mismatch), modify the repo so the next run cannot silently repeat it. Leave throwaway exploratory scripts alone unless promoting them.
 
-Assume every contributor or agent sees only the files it opened, copies the nearest example, and takes the shortest path that runs without crashing. Design the repo so a change that looks right locally cannot silently produce wrong research results.
+Assume every agent sees only opened files, copies the nearest example, and takes the shortest non-crashing path. Make locally plausible mistakes fail loudly.
 
-## Find the mistake classes
+## Find mistake classes
 
-Read recent commits, reverts, `decisions.tsv` logs, experiment notes, agent instruction files, and workaround comments. Group recurring mistakes into classes. A class counts once it has happened twice, or once if it could silently invalidate a paper result.
+Read recent commits, reverts, `decisions.tsv`, experiment notes, agent instructions, and workaround comments. Group mistakes into classes: count any mistake that happened twice, or once if it could silently invalidate a paper result.
 
-## Fix each class at the highest level that works
+## Fix at the highest level that works
 
-1. **Eliminate it with architecture.** Give each config schema, dataset split, metric definition, and seed setup one source of truth. Delete old eval scripts and dead baseline paths an agent might copy by mistake.
-2. **Enforce it with types, schemas, or runtime assertions.** Reject unknown config keys strictly (no silent ignored typos), assert tensor shapes/dtypes/device/finiteness at module boundaries, assert disjoint train/val/test IDs before training starts, and use strong types in C++ and typed Python.
-3. **Encode it in a cheap pre-flight check or unit test.** Add a fast local check (1-batch smoke run, gradient check, golden-seed equivalence test, leakage check) that runs before expensive jobs. Delete or fix any test that still passes when the math or contract breaks.
-4. **Write agent rules or notes last, only for judgment calls.** Prose does not fail loudly when skipped.
+1. **Architecture:** give each config schema, dataset split, metric, and seed setup one source of truth; delete stale eval scripts and dead baselines an agent might copy.
+2. **Types, schemas, assertions:** reject unknown config keys strictly, assert tensor shapes/dtypes/device/finiteness at boundaries, assert disjoint train/val/test IDs before training, and use strong types in C++ and typed Python.
+3. **Cheap pre-flight check or unit test:** add a fast local check (1-batch smoke run, gradcheck, golden-seed equivalence, leakage check) before expensive jobs; fix or delete tests that still pass when math or contracts break.
+4. **Prose rules last:** only for judgment calls, since prose fails silently when skipped.
 
-## Fix and prove
+## Fix, prove, and track
 
-Fix the highest-impact classes now, one small commit per class. Prove each new check fails on a real past mistake (reproduce the bad commit or inject the exact bug in a scratch change, observe the failure, then revert the scratch break). Keep the check runnable via one local command.
+Fix the highest-impact classes now in one small commit per class. Prove each new check fails on a real past mistake (reproduce the bad commit or inject the exact bug on scratch, verify it fails, revert the break). Keep checks runnable via one local command.
 
-## Keep the rule table
+Maintain a short table in `AGENTS.md` or `CLAUDE.md` pairing each active rule with its enforcing script, assertion, or schema. On any correction for an unenforced rule, promote it to code in the same change. Drop prose rules once the codebase makes the mistake impossible.
 
-Maintain a short table in the repo's agent instruction file (`AGENTS.md` or `CLAUDE.md`) pairing each active rule with the script, assertion, or schema that enforces it. When corrected on a rule that has no enforcement yet, promote it to code in the same change. Drop prose rules once the codebase makes the mistake impossible.
-
-**Reply:** each mistake class with its evidence, the enforcement level chosen, proof that the check catches the past mistake, and why any higher level did not apply.
+**Reply:** each class with evidence, enforcement level chosen, proof it catches the past mistake, and why higher levels did not apply.

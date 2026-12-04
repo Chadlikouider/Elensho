@@ -1,11 +1,11 @@
 ### Session pickup
 
-**You own the resume point. Read the prior trail, don't redo it.**
+**You own the resume point. Read the prior trail; don't redo it.**
 
-1. Locate the prior trail. A local transcript under the active workspace's `agent-transcripts/` directory (the system prompt names the path. Do not glob across `~/.cursor/projects/*/`, that crosses workspace boundaries and reads private chats from unrelated projects), a decision log (`decisions.tsv`), or a git branch. Read the metadata overview and last messages first, then scan back for the decision points. Parse a long transcript in a subagent and keep the reduced timeline in the main thread (the **principle-guard-the-context-window** skill). Pick each subagent's reasoning level for the job, per the Subagents section.
-2. Reconstruct operational state. The branch and worktree, what already landed (`git log`, `git diff` against the base), the open todos, the decisions made. The prior trail is authoritative input. Resist the bias to re-derive it.
-3. Diff done vs pending. Compare what is completed and verified against what was planned, name the resume point, do not re-run the prior repro or redo completed work. A "let me verify from scratch" pass means you're treating the trail as untrustworthy when it's authoritative.
-4. Route the remaining work to the matching playbook and pick the verdict: continue the execution, deliver a finished recommendation, ratify or override a prior conclusion, or postmortem a failed run. The pickup playbook ends here. The routed playbook owns the rest.
-5. Verify the inherited claims against the original goal on the real artifact (the **principle-prove-it-works** skill). A passing prior self-report is not the proof.
+1. **Locate the prior trail:** a local transcript under the active workspace's `agent-transcripts/` directory (path from system prompt; never glob `~/.cursor/projects/*/` across workspaces), a `decisions.tsv`, or a git branch. Read metadata and recent messages first, then scan back for decision points. Parse long transcripts in a subagent (**principle-guard-the-context-window**) and keep the reduced timeline in the main thread.
+2. **Reconstruct state** from branch/worktree, `git log`/`git diff` vs base, open todos, and recorded decisions. Treat the trail as authoritative rather than re-deriving it.
+3. **Diff done vs pending.** Name the resume point; do not re-run finished repros or redo verified work.
+4. **Route remaining work** to the matching playbook and state the verdict: continue execution, deliver recommendation, ratify/override a prior conclusion, or postmortem a failed run. Pickup ends here; the routed playbook owns the rest.
+5. **Verify inherited claims on real artifacts** (**principle-prove-it-works**). Prior self-reports are not proof.
 
-**Reply:** where the prior agent stopped, what you inherited vs redid (ideally nothing redone), the resume point, and the outcome.
+**Reply:** where the prior agent stopped, what you inherited vs redid (ideally nothing), the resume point, and the outcome.

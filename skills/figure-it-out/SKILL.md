@@ -6,48 +6,46 @@ disable-model-invocation: true
 
 # Figure it out
 
-When a research task matches no single playbook, design the workflow first. Before writing code or launching runs, define a sequence of phases that scales rigor to the lifecycle, runs the scientific method, respects compute and protocol gates, and leaves a decision trail you can audit afterward.
+When no single playbook fits, design an auditable, hypothesis-driven workflow first that scales rigor to the lifecycle and respects compute and protocol gates.
 
 ## Start
 
-Open a todolist whose first item is to read the Principles section of **rstack-mode**. Then add the phases below as todos.
+Open a todolist whose first item is reading **rstack-mode**'s Principles section, then add Phases A-E below.
 
 ## Phase A: Frame
 
-Ground in the codebase, configs, and existing logs first. Do not start executing until you can state:
+Ground in the codebase, configs, and logs before starting. State:
 
 - **Lifecycle:** exploratory (disposable) or paper-grade (reproducible, provenance-tracked).
-- **Definition of done:** a falsifiable predicate (**prove-it-works**), including exact metrics, equivalence tolerances, or artifacts required.
-- **Scope and compute budget:** rough units of work, which steps are cheap local checks vs expensive cluster/GPU runs, and any blockers grounding surfaced.
-- **Rigor level:** high for paper-grade evaluation, shared data/splits, and one-way doors; light for disposable probes. Rigor means structural checks and saved artifacts, not "try harder".
+- **Definition of done:** falsifiable predicate (**prove-it-works**) with exact metrics, tolerances, or artifacts.
+- **Scope & compute budget:** rough units, cheap local checks vs expensive cluster/GPU runs, and discovered blockers.
+- **Rigor level:** high for paper-grade eval, shared data/splits, and one-way doors; light for disposable probes. Rigor is checks and artifacts, not "try harder".
 
-Present the framing, compute hotspots, and tradeoffs before committing to a long or expensive run. Cheap reversible local work proceeds (**never-block-on-the-human**), while expensive compute jobs, artifact deletions, and evaluation-protocol changes pause for explicit user confirmation.
+Present framing, compute hotspots, and tradeoffs before long/expensive runs. Cheap reversible local work proceeds (**never-block-on-the-human**); expensive compute jobs, artifact deletions, and eval-protocol changes pause for confirmation.
 
 ## Phase B: Design the workflow
 
-Decompose into small, verifiable phases. Sequence riskiest unknowns first. Evaluation harnesses, split integrity, and baselines come before method iterations (**foundational-thinking**).
+Decompose into small verifiable phases, riskiest unknowns first. Eval harnesses, split integrity, and baselines come before method iterations (**foundational-thinking**).
 
-- Build and vet the evaluation/verification harness before changing the method, capturing baseline numbers and spread first so every result reads as baseline vs treatment under identical conditions.
-- For major architectural or interface choices in paper-grade code, run **architect** (or **arena** if contested). Skip it for scratch probes or mechanical work (**laziness-protocol**).
-- Decide what fans out. Parallelize only across disjoint seams (independent ablations, separate modules, competing prototypes), giving each worker its own worktree and output directory. Pick each subagent's reasoning level per the Subagents section of **rstack-mode**.
-- Write the phase list down with explicit pre-flight checks and compute-confirmation gates.
-
-Add the concrete phases to your todolist between Phase C and Phase D, executing each under Phase C discipline and logging each phase in Phase D as it lands.
+- Build, vet, and run baseline measurements (with spread) on the harness before changing the method.
+- Use **architect** (or **arena** if contested) for major paper-grade interfaces; skip for scratch probes or mechanical work (**laziness-protocol**).
+- Parallelize only across disjoint seams (independent ablations, separate modules, competing prototypes), giving each worker its own worktree and output directory. Set subagent reasoning levels per **rstack-mode**'s Subagents section.
+- Write out the phase list with pre-flight checks and compute-confirmation gates, then insert concrete phases into your todolist between Phases C and D.
 
 ## Phase C: Run the loop
 
-Each unit is an experiment. State the hypothesis, make the smallest change, run a cheap pre-flight check, measure on the frozen harness, commit if it advanced, and revert in full if it did not. Verify each unit before starting the next.
+Treat each unit as an experiment: state hypothesis, make the smallest change, run a cheap pre-flight check, measure on the frozen harness, commit if it advanced, else revert in full. Verify each unit before the next.
 
-- Inspect actual outputs, logs, tensors, and plots directly, never trust a summary or exit code 0. When a result looks too good to be true, suspect leakage, a metric bug, or an observation error first (**explain-the-number**).
-- Pair delegated work with an independent check or cross-model review when stakes are high. Never weaken a check or touch held-out test to force a pass.
-- Record every verdict as `VERIFIED`, `NOT VERIFIED`, or `INCONCLUSIVE`. Never hide negative results.
+- Inspect real outputs, logs, tensors, and plots directly; never trust summaries or exit code 0. Suspect leakage, metric bugs, or observation error when results look too good (**explain-the-number**).
+- Pair high-stakes delegated work with an independent check or cross-model review. Never weaken checks or touch held-out test to force a pass.
+- Record verdicts as `VERIFIED`, `NOT VERIFIED`, or `INCONCLUSIVE`. Never hide negatives.
 
-## Phase D: Keep the audit trail
+## Phase D: Audit trail
 
-Log the run via **show-me-your-work** (`decisions.tsv`), recording commit SHA, config, seed(s), and artifact path for each step. For paper-grade campaigns, keep the trail so co-authors or your advisor can trace every reported number back to its run.
+Log each step as it lands via **show-me-your-work** (`decisions.tsv`) with commit SHA, config, seed(s), and artifact path. Keep the trail for paper-grade campaigns.
 
 ## Phase E: Verify and hand back
 
-Check the final state against the Phase A predicate on the real artifacts, confirm provenance is complete, and encode any recurring mistake into an assertion, schema check, or pre-flight script (**encode-lessons-in-structure**).
+Check final artifacts against Phase A's predicate, verify complete provenance, and encode recurring mistakes into assertions, schemas, or pre-flight scripts (**encode-lessons-in-structure**).
 
-**Reply:** the workflow designed, lifecycle and rigor level, `decisions.tsv` path, what is verified against the predicate (with commit SHAs and artifact paths), and any gated runs or open questions waiting on the user.
+**Reply:** designed workflow, lifecycle and rigor level, `decisions.tsv` path, verified results (commit SHAs + artifact paths), and any gated runs or open questions.

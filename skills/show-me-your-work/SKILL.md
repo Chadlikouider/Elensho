@@ -8,20 +8,16 @@ disable-model-invocation: true
 
 Keep one canonical, append-only decision and experiment trail.
 
-## The format
+## Format
 
-A single TSV file, one row per decision or experiment iteration. Cells stay single-line. Evidence is a pointer (commit SHA, config, seed, log/artifact path), never a paragraph.
+One single-line TSV row per decision or experiment iteration. Start from `references/decision-log-template.tsv`. Columns:
 
-Copy `references/decision-log-template.tsv` (the header row) to start a clean log. Columns:
-
-- **ts.** ISO8601 UTC timestamp.
-- **phase.** The phase or workstream (`baseline`, `pre-flight`, `ablation`, `bug-fix`, `perf`, `eval`, or `start` for run boundaries).
-- **decision.** What was chosen, changed, or tested, in one plain line.
-- **why.** The hypothesis or reason in plain words. State the mechanism, not jargon.
-- **evidence.** Traceable pointers: commit SHA, config path/override, seed(s), and raw log/trace/plot path.
-- **result.** Measured outcome with units/spread or check state: `val_f1 81.4+-0.3 (3 seeds) kept`, `reverted (within noise)`, `pre-flight green`, `INCONCLUSIVE`, `blocked`.
-
-An example, plain-spoken so you or your advisor can audit it at a glance:
+- **ts:** ISO8601 UTC timestamp.
+- **phase:** workstream (`baseline`, `pre-flight`, `ablation`, `bug-fix`, `perf`, `eval`, or `start` for run boundaries only).
+- **decision:** one plain line stating what was chosen, changed, or tested.
+- **why:** hypothesis or mechanism in plain words.
+- **evidence:** pointers only (commit SHA, config/overrides, seed(s), raw log/trace/plot path), never prose.
+- **result:** outcome with units/spread or check state (`val_f1 81.4+-0.3 (3 seeds) kept`, `reverted (within noise)`, `pre-flight green`, `INCONCLUSIVE`, `blocked`).
 
 ```
 ts	phase	decision	why	evidence	result
@@ -31,46 +27,36 @@ ts	phase	decision	why	evidence	result
 2026-05-24T12:30:00Z	bug-fix	fixed mean-vs-sum loss reduction across grad accum steps	microbatch loss was scaled down 4x	commit 7c21e0a, tests/test_loss.py	repro fixed, re-running baseline
 ```
 
-## Logging a row
+## Logging
 
-Write each row the way you would brief your advisor or co-author. Plain words, concrete actions, no AI filler (**unslop** applies here too).
+Write plain, advisor-ready entries through **unslop** using `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>` (stamps UTC `ts`, writes header on first use, strips tabs/newlines, prefixes `=`, `+`, `-`, `@` with `'`).
 
-Use `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`. It stamps UTC `ts`, creates the header on first use, strips stray tabs/newlines, and prefixes formula-leading chars (`=`, `+`, `-`, `@`) with a single quote so spreadsheet viewers stay safe.
+Log meaningful checkpoints: frozen baselines, pre-flight checks, every experiment/hillclimb try (including negative results and reverts), forks, bugs, and gated pauses. Skip trivial reads.
 
-Log every meaningful checkpoint: frozen baselines, pre-flight checks, each experiment or hillclimb attempt (including negative results and reverts, so nothing gets cherry-picked), forks chosen, bugs uncovered, and gated pauses. Skip trivial file reads.
+A run is one conversation (including later turns); pickups, replacements, or new chats start a new run. When appending to an existing log (or after another run's `start` row), write a `start` row naming the prior foreign `ts` range and this run's ID in `evidence`.
 
-A run is one agent conversation, including later turns. A pickup, replacement agent, or new chat starts a new run. When a run appends to an existing log, its first row uses phase `start` (and again after another run's `start` row), naming the preceding `ts` range written by other runs and identifying this run in `evidence`. Reserve phase `start` for run boundaries only.
+## Location and rules
 
-## Where it lives
+Keep out of git by default at `decisions.tsv` (or `.audit/<experiment-slug>.tsv` for parallel campaigns). Commit when needed for paper-grade provenance.
 
-By default keep the log out of git at `decisions.tsv` (or `.audit/<experiment-slug>.tsv` when multiple campaigns run concurrently). Commit it when it serves as paper-grade provenance for co-authors or an artifact release.
-
-## Rules
-
-- **Append-only.** Never edit or delete earlier rows, especially negative results or reverted runs. Supersede a wrong entry with a new row explaining what actually happened.
+- **Append-only.** Never edit or delete prior rows (especially negative results); append a superseding row to correct mistakes.
 - **Reproducible evidence.** Prefer committed scripts, frozen configs, and saved logs over ephemeral terminal output (**encode-lessons-in-structure**).
 
-## Audit the log against the transcript
+## Transcript audit
 
-Before handing back a long run, verify the log matches reality. Read this run's transcript in the active workspace's `agent-transcripts/` directory (never glob across unrelated projects). Walk every stretch written by this run (from each of its `start` rows, or row 1 if it created the file, to the next `start` row of another run):
+Before handing back a long run, audit this run's stretches (each `start` row, or row 1 if created here, up to the next foreign `start` row) against the transcript in the active workspace's `agent-transcripts/` directory (never glob across unrelated projects):
 
-- Confirm each row maps to a real decision or run in the transcript.
-- Confirm each commit SHA, config, seed, and artifact path in `evidence` exists and matches the reported `result`.
-- Add any missing pivot, failed hypothesis, or silent-bug discovery that shaped the work.
+- Confirm every row maps to a real action/decision and every `evidence` pointer resolves and matches `result`.
+- Append any missing pivot, failed hypothesis, or silent-bug discovery, and supersede any misstated row without editing history.
 
-Never rewrite history: append a superseding row if a prior row misstated an outcome or pointer.
+## Cross-model review
 
-## Cross-model review of the trail
+Before handing back, spawn a subagent on another vendor's model (never self-review), sized per **rstack-mode**'s Subagents section, to scan the trail and transcript for:
 
-Before handing back, spawn a subagent on another vendor's model than the one that did the work (self-review is not a substitute). Pick its reasoning level per the Subagents section of **rstack-mode**. The reviewer reads the trail and transcript and flags:
+- Numbers missing seed spread, baseline parity, or traceable commit/config/log pointers.
+- Skipped or unproven pre-flight/verification checks.
+- Methodological risks (tuning creep, leakage, silent protocol drift, cherry-picking) or overlooked gaps.
 
-- Reported numbers lacking seed spread, baseline parity, or traceable commit/config/log pointers.
-- Verification or pre-flight steps skipped or claimed without real evidence.
-- Methodological risks (tuning creep, subtle leakage, silent protocol drift, cherry-picked runs).
-- Gaps a human would miss on a quick skim.
+End every reply for a trailed run with an **Attention** section: first line `reviewed by <model>`, then flags citing row timestamps/moments (`No flags` is valid; omitting the model name is not).
 
-Every reply for a run with a trail ends with an **Attention** section: first line `reviewed by <model>`, followed by concrete flags referencing row timestamps or moments (`No flags` is valid; omitting the model name is not).
-
-## Reviewing and composing
-
-View in a terminal with `column -s$'\t' -t decisions.tsv`. Other skills and playbooks route their trail here instead of inventing a parallel format.
+View in terminal with `column -s$'\t' -t decisions.tsv`. Other skills reference this skill rather than restating columns.

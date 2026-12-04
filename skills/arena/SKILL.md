@@ -10,39 +10,35 @@ Open a todolist with one entry per phase (Frame, Fan out, Cross-judge, Pick, Gra
 
 ## Phase A: Frame
 
-Every candidate gets the same prompt, so the prompt is the contract.
+Every candidate gets the same prompt as its contract.
 
-1. State the artifact each candidate is producing.
-2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners from the `arena runners` line in `~/.cursor/rules/rstack-models.mdc`, by default `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, and `gemini-4-neon-xhigh`. An `auto` or `inherit-parent` entry is the parent model, so omit `model` and spawn `generalPurpose`. If the Task tool rejects a slug, use the nearest valid slug of the same family or drop the seat, keep at least two runners, and say so. Families go by prefix, and the longest match wins: `claude-fable-*`, `claude-*`, and `gemini-*`, after dropping a leading `cursor-`. Any other slug's family is its text before the first hyphen. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the **rstack-mode** skill.
-4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`).
+1. State the artifact each candidate produces.
+2. Derive a rubric of 3-6 concrete, gradeable criteria for Phase D; keep it hidden from candidates.
+3. Read `arena runners` from `~/.cursor/rules/rstack-models.mdc` (default: `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh`). For `auto` or `inherit-parent`, omit `model` and spawn `generalPurpose`. If `Task` rejects a slug, use the nearest valid slug in that family or drop the seat (keep at least two runners) and note it. Family = longest matching prefix among `claude-fable-*`, `claude-*`, `gemini-*` (after stripping leading `cursor-`), else text before the first hyphen. Add seats for more design directions; repeat one model when work is generation-bound rather than judgment-sensitive. Set reasoning levels per **rstack-mode**'s Subagents section.
+4. Give each candidate its own output location (git worktree if possible, else `/tmp/arena-<slug>/candidate-<n>/`).
 
 ## Phase B: Fan out
 
-Spawn all N subagents in one message with `run_in_background: true`, each with the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected.
-
-If a candidate produces no output, proceed with N-1 and note the dropout.
+Spawn all N subagents in one message (`run_in_background: true`), each with the task, shared grounding path, own output path, and instructions to return the artifact plus a short rationale of alternatives considered and rejected. If one drops out, proceed with N-1 and note it.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one readonly judge from the `arena cross-judge pool` line in `~/.cursor/rules/rstack-models.mdc`, by default `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh`. The judge is never from the parent's vendor, and Fable counts as Claude for that check, so use the first entry from another vendor. An `auto` or `inherit-parent` entry is the parent model. If you do not know the parent's model, use the first real slug and say that the vendor check did not run. If the Task tool rejects a slug, use the nearest valid slug of the same family, then the next such entry, or skip the judge, and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
+Once Phase B finishes, spawn one readonly judge from `arena cross-judge pool` in `~/.cursor/rules/rstack-models.mdc` (default: `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh`). Pick the first entry from a vendor different from the parent's (Fable counts as Claude; `auto`/`inherit-parent` is the parent model). If parent model is unknown, use the first real slug and note the vendor check was skipped. On slug rejection, fall back to nearest same-family slug, next pool entry, or skip the judge, and note it. While you read in Phase D, the judge scores candidates by path label against each rubric criterion and recommends a base.
 
 ## Phase D: Pick a base
 
-Read every candidate end to end before picking. Score each against the rubric criterion by criterion, not on holistic feel, and compare with the cross-judge when Phase C ran one. Agreement on the base confirms the pick. Disagreement means one of you is biased or the rubric was ambiguous. Read both rationales before deciding.
-
-Pick the base a future maintainer can extend most easily without breaking invariants. When two feel tied, prefer the cleaner boundary or smaller API, per the Laziness Protocol.
+Read every candidate end to end, score criterion by criterion (not holistic feel), and compare with the cross-judge. Agreement confirms the pick; disagreement signals bias or an ambiguous rubric, so read both rationales before deciding. Pick the base easiest to extend without breaking invariants; break ties by cleaner boundary or smaller API (Laziness Protocol).
 
 ## Phase E: Graft
 
-Walk each losing candidate once more for what is worth porting into the base, usually one or two things per candidate, not most of it. Fold each graft in by hand, per the **redesign-from-first-principles** principle skill, so the result stays coherent under one mental model. Don't paste mechanically.
+Re-scan losing candidates for 1-2 elements worth porting into the base and integrate them by hand (**redesign-from-first-principles**) under one coherent mental model; never paste mechanically.
 
-If the candidates converge on one shape, that is strong agreement. Note it and keep the consensus shape. No graft is needed. If they wildly diverge, Phase A was under-specified. Reframe and re-run rather than averaging the divergence.
+If candidates converge, note the consensus and keep it without grafting. If they wildly diverge, Phase A was under-specified, so reframe and re-run rather than averaging.
 
 ## Phase F: Verify
 
-Verify the synthesized artifact like any other output, per the **prove-it-works** principle skill. If verification finds a problem the arena missed, either Phase A was wrong (re-frame and re-run) or a candidate caught it and you missed the graft (go back to Phase E). Don't paper over it.
+Verify the synthesized artifact per **prove-it-works**. If verification exposes a missed bug, either Phase A was wrong (re-frame and re-run) or a candidate caught it and you missed the graft (return to Phase E). Never paper over it.
 
 ## Outputs
 
-One synthesized artifact, with a short synthesis note alongside naming the base and why, the cross-judge's verdict or that Phase C skipped the judge, each graft with its source candidate, what was rejected and why, any convergence or dropouts, and the verification result.
+One synthesized artifact plus a brief note naming: the base and why, cross-judge verdict (or why Phase C skipped it), each graft and its source, rejected items and why, convergence or dropouts, and verification results.

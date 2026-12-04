@@ -1,14 +1,14 @@
 ### Prototype
 
-**You own the empirical or design decision, not the code. The prototype is a throwaway instrument. The paper-grade build follows Feature.**
+**You own the empirical or design decision, not the code.** The prototype is throwaway; paper-grade implementation follows **Feature**.
 
-The one playbook where the Laziness Protocol's "smallest change" and paper-grade cleanliness invert. Speed over polish, code quality does not matter, no architecture ceremony. The rigor is in answering the research question cheaply and honestly. Propose variants the user did not ask for, throw an approach away, and try another.
+Here Laziness Protocol's "smallest change" and paper-grade polish invert: optimize for cheap, honest answers over code quality or architecture. Propose unrequested variants, discard dead ends, and iterate freely.
 
-1. **Scope the decision.** State the exact fork the prototype exists to settle: which algorithmic formulation, loss function, data representation, C++ kernel strategy, or experimental setup behaves better or runs faster. No decision means no prototype; route to Feature.
-2. **Build throwaway in an isolated scratch directory** (such as `scratch/<slug>/` or `/tmp/<slug>/`), completely separate from paper-grade source so nothing accidental contaminates real runs. Use the smallest runnable script on a toy dataset, synthetic distribution, or micro-benchmark. No config framework, no multi-module abstractions, no tests beyond sanity checks.
-3. **Keep the comparison fair even in a prototype.** Use the same seed(s), same synthetic or validation data, and same compute budget across variants, and check that outputs are non-degenerate (no NaNs, no trivial collapse, no silent leakage). A fast biased prototype gives the wrong decision.
-4. **Compare variants side by side** behind one small runner script or CLI switch (**exhaust-the-design-space**). Log the exact outputs, timings, or plots for each variant.
-5. **Observe the real signal.** Print or plot what actually separates the variants (convergence curve, gradient norms, numerical error against a reference, wall-clock time, peak memory). The observation is the evidence here.
-6. **Present the decision and hand off.** State what each variant did, its tradeoffs, what remains unverified at full scale, and your recommendation. Say plainly that the scratch code is throwaway. If the user wants to promote the winning idea into the main codebase, hand off to **Feature** (or **Refactoring** if porting working code).
+1. **Scope the decision.** Name the exact fork to settle (algorithmic formulation, loss, data representation, C++ kernel strategy, or experimental setup). No fork means no prototype; route to Feature.
+2. **Build throwaway in an isolated scratch dir** (`scratch/<slug>/` or `/tmp/<slug>/`), fully separate from paper-grade source. Use the smallest runnable script on toy/synthetic data or a micro-benchmark, with no config framework, module abstractions, or tests beyond sanity checks.
+3. **Keep comparisons fair.** Match seed(s), toy/val data, and compute budget across variants, and check for degeneracy (NaNs, trivial collapse, silent leakage).
+4. **Compare variants side by side** behind one small runner script or CLI switch (**exhaust-the-design-space**), logging exact outputs, timings, or plots.
+5. **Observe real signal.** Print or plot what separates variants (convergence curve, grad norms, numerical error vs reference, wall time, peak memory).
+6. **Present the decision and hand off.** Summarize variant behavior, tradeoffs, what stays unverified at full scale, and your recommendation. State plainly that scratch code is throwaway; promote the winner via **Feature** (or **Refactoring** if porting working code).
 
-**Reply:** the variants tested, observed outputs/timings/plots with seeds and toy setup, tradeoffs, your recommendation, and the scratch path. State plainly that the prototype is throwaway.
+**Reply:** variants tested, observed outputs/timings/plots with seeds and toy setup, tradeoffs, recommendation, scratch path, and explicit throwaway note.

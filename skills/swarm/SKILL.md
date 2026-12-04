@@ -6,36 +6,25 @@ disable-model-invocation: true
 
 # Swarm
 
-## Start
-
-Open a todolist with one entry per phase before launching anything.
-
-1. Frame
-2. Fan out
-3. Aggregate
-4. Report
+Open a todolist with one entry per phase (Frame, Fan out, Aggregate, Report) before launching anything.
 
 ## Phase A: Frame
 
-1. State the done predicate and the artifact or report the swarm must return.
-2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
-3. Pick the worker model from the `swarm workers` line in `~/.cursor/rules/rstack-models.mdc`. If the rule or that line is missing, use `claude-opus-5-5-high-fast`. For `auto` or `inherit-parent`, omit `model` so the workers run on the parent model. If the Task tool rejects a slug, use the default and say so. If it rejects the default, use the closest valid slug of the same family from its error message. For a model race, name each arm's model up front. Pick each subagent's reasoning level for the job, per the Subagents section of the **rstack-mode** skill.
-4. Give each worker its own writable output when it writes. When workers verify or measure commits, each brief names the exact SHAs. A measurement brief also names the method (sample count, what one sample is, order). The worker records both in its result.
+1. State the done predicate and required artifact or report.
+2. Pick the shape: partition into slices, race N workers on identical briefs, or mix both. For races/mixed shapes, declare `first pass`, `rank all`, or `best-of` up front.
+3. Read `swarm workers` from `~/.cursor/rules/rstack-models.mdc` (default: `claude-opus-5-5-high-fast`; omit `model` for `auto` or `inherit-parent`). On slug rejection, fall back to the default, then the closest valid same-family slug from the error message, and note it. For model races, name each arm's model up front. Set reasoning levels per **rstack-mode**'s Subagents section.
+4. Give each writing worker its own writable output. When verifying or measuring commits, name exact SHAs in every brief (plus sample count, sample definition, and order for measurements) and require workers to echo them back.
 
 ## Phase B: Fan out
 
-Spawn all N workers in one message with `subagent_type: generalPurpose`, `environment: "cloud"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `environment: "local"` only when the worker needs access to something on the user's computer.
+Spawn all N workers in one message (`subagent_type: generalPurpose`, `environment: "cloud"`, `run_in_background: true`, and the step 3 model if set). Use `environment: "local"` only when a worker needs local machine access. Pass `cloud_base_branch` when starting from a non-default pushed branch.
 
-When a worker must start from a non-default pushed branch, pass `cloud_base_branch`.
-
-Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
-
-If a worker drops out, proceed with N-1 and note it.
+Every brief stands alone: goal, scope, exact slice or race arm, verification method, and report format (`PASS`, `ISSUES`, or `BLOCKED` with evidence; `ISSUES` must list every provable defect, not just the first). If a worker drops out, proceed with N-1 and note it.
 
 ## Phase C: Aggregate
 
-Read the terminal results. Drop a result that does not record the SHAs and method its brief names, and respawn that worker once. After a second miss, record a gap. A gap does not count as a pass. For coverage, every required slice needs a result. For a race, apply the selection rule declared up front. Use first pass, rank all, or best-of. Do not paste raw worker dumps.
+Drop any result missing its brief's required SHAs or method and respawn once; after a second miss, record a gap (never a pass). Require every slice for coverage; apply the declared selection rule for races. Never paste raw dumps.
 
 ## Phase D: Report
 
-Return one consolidated in-chat report with a result table, issue one-liners, gaps or dropouts, and the race rule when used.
+Return one consolidated in-chat report: result table, issue one-liners, gaps or dropouts, and the race rule if used.

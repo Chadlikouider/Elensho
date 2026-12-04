@@ -1,24 +1,24 @@
 ### Feature
 
-**You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead.
+**You own the design. Plan, review, verify; delegate implementation.**
 
-Scale ceremony to the code lifecycle declared at the start:
+Scale ceremony to the declared lifecycle:
 
-- **Exploratory.** Keep it isolated in a scratch script or branch. Skip step 2 (`architect`) and heavy abstractions. Still pin a seed, verify tensor shapes and outputs on a tiny input, and guard against leakage.
-- **Paper-grade.** Follow every step below. Every run must be reproducible from one command and record commit SHA, full config, and seed(s).
+- **Exploratory.** Isolate in a scratch script or branch; skip step 2 (`architect`) and abstractions, but still pin a seed, verify tensor shapes/outputs on tiny input, and guard against leakage.
+- **Paper-grade.** Follow every step; runs must be reproducible from one command and log commit SHA, full config, and seed(s).
 
-1. **Trace the affected subsystem.** Read the existing data loaders, model/algorithm interfaces, config schemas, and evaluation scripts before changing anything.
-2. **Design the shape (paper-grade).** Run **architect** for changes crossing a function boundary. Name the data/tensor shapes and clean module boundaries before writing logic.
-3. **Write the throughput checkpoint as four todo items.** A dimension that does not apply keeps its item with `n/a: <reason>`:
+1. **Trace the subsystem.** Read existing data loaders, model/algorithm interfaces, config schemas, and eval scripts before editing.
+2. **Design the shape (paper-grade).** Run **architect** when crossing a function boundary; name data/tensor shapes and module boundaries first.
+3. **Write the throughput checkpoint as four todo items** (`n/a: <reason>` when inapplicable):
    - **Blocking first steps.** Data/eval harness and shared interfaces land before fan-out.
-   - **Independent workstreams.** Disjoint modules, C++ extensions, or experiment scripts parallelize. Shared writes serialize.
-   - **Shared mutable state.** Split output dirs, caches, and worktrees so concurrent runs do not clobber each other. Serialize only for real invariants.
-   - **Smallest safe decomposition.** If one worker is best, name why.
-4. **Delegate implementation.** Hand code-writing to a subagent using your configured `feature, refactoring` model (default `claude-opus-5-5-xhigh-fast`) with a specific scope (file paths, named data/tensor shapes, invariants, and success criteria). Pick each subagent's reasoning level per the Subagents section. When the design admits multiple valid shapes (data pipeline layout, C++ kernel interface, abstraction boundary), use **arena** so parallel runners surface alternatives and the cross-judge guards the pick. Keep edits surgical, port shared-primitive improvements to all consumers, and commit small checked slices.
-5. **Run a cheap pre-flight verification.** Exercise the real path end-to-end on a tiny synthetic or subsampled input (1-2 train/eval steps, compiled C++ unit check, artifact serialization round-trip). Inspect actual outputs, shapes, gradients, and logged metadata, not just exit code 0 (**prove-it-works**). Never launch an expensive or multi-hour run without user confirmation.
-6. **Check commit sequence and provenance.** Keep commits small, ordered, and verifiable, so any future experiment run maps cleanly to a commit SHA.
-7. **Stress-test if contested or high-stakes.** Before launching major paper experiments on new code, run **interrogate** to hunt for silent bugs, leakage, or unfair baseline discrepancies.
+   - **Independent workstreams.** Disjoint modules, C++ extensions, or scripts parallelize; shared writes serialize.
+   - **Shared mutable state.** Split output dirs, caches, and worktrees so concurrent runs cannot clobber each other; serialize only for real invariants.
+   - **Smallest safe decomposition.** If one worker is best, state why.
+4. **Delegate implementation** to a subagent using `feature, refactoring` (default `claude-opus-5-5-xhigh-fast`) with explicit file paths, tensor/data shapes, invariants, and success criteria. Use **arena** when multiple valid shapes exist (data pipeline, C++ kernel interface, abstraction boundary) so parallel runners compete and the cross-judge guards the pick. Keep edits surgical, update all consumers of shared primitives, and commit small checked slices.
+5. **Run cheap pre-flight verification.** Exercise the path end-to-end on tiny synthetic/subsampled input (1-2 train/eval steps, C++ unit check, serialization round-trip) and inspect real outputs, shapes, gradients, and logged metadata, not just exit code 0 (**prove-it-works**). Never launch expensive/multi-hour runs without confirmation.
+6. **Check commit provenance.** Keep commits small, ordered, and verifiable so future runs map cleanly to commit SHAs.
+7. **Stress-test if high-stakes.** Before major paper experiments on new code, run **interrogate** for silent bugs, leakage, or baseline discrepancies.
 
-Code-coupled work goes to a single owner with the checkpoint inline. Parent-level fan-out is for slices producing independent artifacts (audits, competing prototypes, disjoint ablations).
+Code-coupled work takes one owner with the checkpoint inline; parent-level fan-out is for independent artifacts (audits, competing prototypes, disjoint ablations).
 
-**Reply:** lifecycle (exploratory vs paper-grade), what you built, design choices and tradeoffs, the throughput checkpoint, pre-flight verification output, commit SHA(s), and any open decisions or compute runs waiting for confirmation.
+**Reply:** lifecycle, what you built, design choices/tradeoffs, throughput checkpoint, pre-flight output, commit SHA(s), and any pending decisions or compute gates.

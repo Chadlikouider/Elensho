@@ -1,46 +1,46 @@
 # Prompts worth copying
 
-Swap in real paths, configs, and done checks. Informal wording works.
+Swap in real paths, configs, and done checks.
 
 ## Understand
 
 - `/in-your-own-words <reviewer comment or advisor feedback>`
-- `/sharpen <the research prompt you are about to send>`
-- `/reframe <your informal description of the method or problem>`
-- `/rstack-mode investigate why <metric or loss> diverges after step <N>. give me what we know, what logs you read, and your top hypotheses. do not edit code yet.`
-- `use /how to explain <module or C++ extension>. then use /why to trace why <threshold or flag> was added.`
-- `/recall my work on <experiment or ablation> from the last two weeks.`
-- `/teach me how <baseline or kernel> works and why it is shaped this way.`
-- `/rstack-mode pick up this branch from decisions.tsv. list what is verified and continue without redoing finished runs.`
+- `/sharpen <prompt you are about to send>`
+- `/reframe <informal description of method or problem>`
+- `/rstack-mode investigate why <metric/loss> diverges after step <N>. give logs read and top hypotheses. do not edit code.`
+- `use /how on <module/C++ ext>, then /why on <threshold/flag>.`
+- `/recall my work on <experiment> from the last two weeks.`
+- `/teach me how <baseline/kernel> works and why it is shaped this way.`
+- `/rstack-mode pick up this branch from decisions.tsv without redoing finished runs.`
 
 ## Build and debug
 
-- Exploratory probe: `/rstack-mode exploratory prototype in scratch/ to test whether <idea A> beats <idea B> on <toy task>. keep it disposable.`
-- Silent bug: `/rstack-mode <symptom, e.g. val loss differs between batch sizes>. build a minimal 2-batch repro first, find the root cause, fix it, and verify.`
-- Cheap regression test: `/rstack-mode repro <indexing or broadcasting bug> first. if there is a cheap unit test path, /tdd it, then fix and rerun.`
-- Paper-grade pipeline: `/rstack-mode paper-grade implementation of <method>. seed all RNGs, log commit SHA and config, run a 10-step smoke test on <small split>, and stop before launching the full sweep.`
-- Cleanup for release: `/rstack-mode refactor scratch/<script>.py into the paper-grade codebase with zero numerical change. record a fixed-seed golden run first and prove outputs match after.`
-- Bottleneck: `/rstack-mode <training step or C++ kernel> takes <time> on <fixture>. profile it, fix the measured limiter, verify numerical equivalence, and show before/after numbers.`
+- Exploratory: `/rstack-mode exploratory prototype in scratch/ comparing <A> vs <B> on <toy task>. keep it disposable.`
+- Silent bug: `/rstack-mode <symptom, e.g. val loss varies with batch size>. minimal 2-batch repro first, fix root cause, verify.`
+- Regression test: `/rstack-mode repro <indexing/broadcast bug> first; if cheap, /tdd it, then fix and rerun.`
+- Paper-grade: `/rstack-mode paper-grade <method>. seed RNGs, log commit SHA and config, run 10-step smoke test on <small split>, stop before full sweep.`
+- Refactor: `/rstack-mode refactor scratch/<script>.py into paper-grade code with zero numerical change; pin a fixed-seed golden run first.`
+- Perf: `/rstack-mode <step/C++ kernel> takes <time> on <fixture>. profile, fix measured limiter, verify numerical equivalence, show before/after.`
 
 ## Iterate and plan
 
-- Hillclimb: `/rstack-mode hillclimb <val metric> on <config>. freeze the val harness first, never touch test, log every try in decisions.tsv, confirm before any run over 10 minutes.`
-- Design fork: `/rstack-mode we need a clean <loader/trainer/evaluator> interface. /architect it first, and settle open questions with cheap prototypes.`
-- Multi-model bakeoff: `/arena design <benchmark harness or C++ kernel> for <constraints>.`
-- Research campaign plan: `/rstack-mode write a multi-phase plan for <paper experiments>: baselines, method, ablations, and analysis scripts, with cheap pre-flight checks and compute gates.`
+- Hillclimb: `/rstack-mode hillclimb <val metric> on <config>. freeze val harness, never touch test, log in decisions.tsv, ask before runs >10 min.`
+- Design: `/rstack-mode /architect <loader/trainer/evaluator> interface; settle forks with cheap prototypes.`
+- Bakeoff: `/arena design <benchmark harness or C++ kernel> for <constraints>.`
+- Plan: `/rstack-mode multi-phase plan for <paper experiments>: baselines, method, ablations, analysis scripts, pre-flight checks, compute gates.`
 
 ## Audit and write
 
-- Adversarial code audit: `/interrogate this experiment pipeline for data leakage, seed bugs, or unfair baseline settings. prove every finding with a run.`
-- Adversarial draft audit: `/interrogate section 4 and table 2 against our actual code, configs, and raw logs in runs/. act like a sceptical reviewer.`
-- Silent downstream risk: `/blast-radius of changing <preprocessing or tokenizer> on existing checkpoints and eval scripts.`
-- Vet a number: `/benchmark-checklist on <speedup or accuracy claim> from <run log or script>.`
-- Paper prose: `/technical-writing revise section 3 in paper/method.tex for clarity, tighter claims, and consistent notation, then /unslop it.`
+- Code audit: `/interrogate this pipeline for leakage, seed bugs, or unfair baselines; prove every finding with a run.`
+- Draft audit: `/interrogate section 4 and table 2 against code, configs, and logs in runs/ like a sceptical reviewer.`
+- Blast radius: `/blast-radius of changing <preprocessing/tokenizer> on existing checkpoints and eval scripts.`
+- Vet number: `/benchmark-checklist on <claim> from <log/script>.`
+- Paper prose: `/technical-writing revise section 3 in paper/method.tex for tighter claims and consistent notation, then /unslop it.`
 - Parallel checks: `/swarm verify every config in configs/ passes a 2-step dry run and logs commit SHA and seed.`
 
 ## Away and back
 
-- `/rstack-mode run local debugging on <repro> until the assertion passes. keep a decision log in decisions.tsv. do not submit SLURM jobs. stop after 6 failed hypotheses and explain why.`
-- `/show-me-your-work audit decisions.tsv and summarize what happened.` Read its Attention section first.
-- `/reflect capture what went wrong in this session so our skills catch it next time.`
+- `/rstack-mode debug <repro> locally until assertion passes. log in decisions.tsv. no SLURM jobs. stop after 6 failed hypotheses.`
+- `/show-me-your-work audit decisions.tsv and summarize.` (Read Attention first.)
+- `/reflect capture session lessons for our skills.`
 - `/bro` restates the last reply in plain words.

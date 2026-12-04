@@ -5,47 +5,47 @@ description: Configure which models RStack uses per role and at what reasoning b
 
 # Setup RStack
 
-Write `~/.cursor/rules/rstack-models.mdc`, an always-applied rule that sets RStack's model per role.
+Write `~/.cursor/rules/rstack-models.mdc`, an always-applied rule overriding RStack's per-role model defaults.
 
 ## Steps
 
 ### 1. Detect available models
 
-Enumerate the model slugs you can pass to a `Task` subagent in this session. That is the dependable source. If the harness exposes a models API or CLI that lists the user's entitled models, prefer it for completeness. If you cannot detect any, ask the user to paste the slugs they have access to. Never write a real slug you have not confirmed is available. The aliases `inherit-parent` and `auto` are always valid even though they are not detected slugs.
+Enumerate model slugs you can pass to `Task` in this session (preferring any harness models API/CLI if available). If none can be detected, ask the user to paste their available slugs. Never write an unconfirmed real slug; `inherit-parent` and `auto` are always valid.
 
 ### 2. Load current state
 
-The default role-to-model mapping is the rule shape shown in step 5 below. If `~/.cursor/rules/rstack-models.mdc` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `hardest tasks`, `architect runners`, `reflect tooling`, or `why investigators`, is from a retired role. Drop it.
+Start from step 5's defaults, or load `~/.cursor/rules/rstack-models.mdc` if it exists (treating `# budget` and role lines as current choices). Drop retired roles not in step 5 (`hardest tasks`, `architect runners`, `reflect tooling`, `why investigators`).
 
-Older defaults put another Gemini model, then `gemini-4-neon-high`, in the panel seat. So in any rule, a `gemini-4-neon-high` entry, or a `gemini-4-*` entry other than `gemini-4-neon-*`, in a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`) is an old default. Each one becomes `gemini-4-neon-xhigh`. A Gemini 4 Neon entry at any other level is the user's choice and stays. Tell the user which entries you replaced.
+Apply these legacy-default migrations and tell the user which entries changed:
 
-A rule without the `# defaults: 3` line comes from an older setup. That setup wrote a line for every role, so some of its values are old defaults, not choices. Before step 3, replace these values:
+- In any rule, replace `gemini-4-neon-high` or any non-`gemini-4-neon-*` `gemini-4-*` entry inside a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`) with `gemini-4-neon-xhigh`. Keep other Gemini 4 Neon levels.
+- If the rule lacks `# defaults: 3`:
+  - Replace an `arena cross-judge pool` containing exactly one `claude-fable-*`, one `claude-opus-*`, and one `gemini-*` (any order) with step 5's list (Fable and Opus share a vendor).
+  - Replace `# budget: unlimited` with `large` (no role runs above `xhigh`).
+  - If `# defaults: 2` is also missing, treat `grok-*` as an old slug: in `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, or `swarm workers`, reset to step 5's default; in a panel role of one `claude-opus-*` + one old slug (any order), reset to step 5's list; in any other list, replace each old slug with `claude-opus-5-5-high-fast`.
 
-- An `arena cross-judge pool` list of exactly one `claude-fable-*` entry, one `claude-opus-*` entry, and one `gemini-*` entry, in any order, takes the role's step 5 list. Fable and Opus are one vendor, so the Fable entry could judge only where the Opus entry also could.
-- A `# budget: unlimited` line becomes `large`, because no role runs above `xhigh`.
-- If the rule has no `# defaults: 2` line either, an old slug is one that matches `grok-*`. An old slug in `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, or `swarm workers` takes the role's step 5 default. In a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`), a list of exactly one `claude-opus-*` entry and one old slug, in either order, takes the role's step 5 list. In any other list, each old slug becomes `claude-opus-5-5-high-fast`.
-
-Every other value is the user's choice and stays, including an old slug in any other role and every `inherit-parent` or `auto` value. Tell the user which values you replaced.
+Keep all other values (including `inherit-parent` and `auto`).
 
 ### 3. Budget, map, and confirm
 
-**(a) Ask for a budget.** Prefer AskQuestion over free text. Offer these three options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
+**(a) Ask for a budget** (prefer AskQuestion with these exact labels, naming the current budget or noting `large` matches defaults):
 
 - `large — xhigh reasoning`
 - `medium — high reasoning`
 - `small — medium reasoning`
 
-**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). Families are the ones Phase A of the **arena** skill defines, so Fable is its own family. Each role has a target effort, which is its default's effort moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set the effort token of every real slug in the role, panel entries included, to the role's target. The effort token is the last token, or the one before a trailing `fast`. If the result is not a detected slug, use the same family's detected slug with the highest effort at or below the target, else mark the role as needing a choice. `inherit-parent` and `auto` do not change. So `medium` turns `claude-opus-5-5-xhigh-fast` into `claude-opus-5-5-high-fast` and `claude-opus-5-5-high-fast` into `claude-opus-5-5-medium-fast`, and `small` turns them into `claude-opus-5-5-medium-fast` and `claude-opus-5-5-low-fast`. Opus 5.5 always runs its `-fast` slug, so every Opus 5.5 value ends in `-fast`. Fable 5.2 and Gemini have no fast slug, so never write one. Gemini 4 Neon slugs run from `low` to `xhigh` with no `max` or `fast` slug, so its seat runs at `gemini-4-neon-xhigh`, its top slug. A Gemini 4 Neon entry in a panel role takes its own target, `xhigh` moved by the budget, so `large` keeps `gemini-4-neon-xhigh`, `medium` writes `gemini-4-neon-high`, and `small` writes `gemini-4-neon-medium`.
+**(b) Apply it.** Start from defaults, keeping user-changed families, lists, or aliases on re-runs (families follow **arena** Phase A, with Fable separate). Shift each role's default effort along `xhigh` > `high` > `medium` > `low`: `large` = 0 steps, `medium` = -1, `small` = -2 (clamped at `[low, xhigh]`). Update the effort token (last token, or token before `-fast`) of every real slug; if unavailable, pick the same family's highest detected slug at or below target, else mark needing choice. Keep `inherit-parent` and `auto` unchanged. Rules by family: Opus 5.5 always ends in `-fast` (`claude-opus-5-5-xhigh-fast` -> `high-fast` on `medium`, `medium-fast` on `small`; `high-fast` -> `medium-fast`/`low-fast`); Fable 5.2 and Gemini have no `-fast` slug; Gemini 4 Neon runs `low`..`xhigh` (no `max`), so panel entries map `large` -> `gemini-4-neon-xhigh`, `medium` -> `gemini-4-neon-high`, `small` -> `gemini-4-neon-medium`.
 
-**(c) Show the roles and confirm.** Show every role with its model, marking any real slug not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models at `xhigh` or below plus `inherit-parent` and `auto` (both mean this role runs on the parent chat model) as the options. Prefer AskQuestion over free text. For panel roles (`arena runners`, `interrogate reviewers`) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a vendor other than the parent's, in list order, so order it by preference. Fable and the other Claude models are one vendor. An `inherit-parent` or `auto` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+**(c) Show roles and confirm** (prefer AskQuestion). Display every role, flag any unavailable real slug, and list lines dropped in step 2. Let the user accept or change roles from detected slugs (`<= xhigh`) plus `inherit-parent` and `auto` (run on parent chat model). Role semantics: `arena runners` and `interrogate reviewers` spawn one subagent per list entry (aliases count); `arena cross-judge pool` picks the first entry from a non-parent vendor (Fable and Claude share a vendor; aliases never judge); `swarm workers` sets the default worker model unless a race overrides arms.
 
 ### 4. Validate
 
-Every real slug written must be in the detected set and at `xhigh` or below. `inherit-parent` and `auto` always pass. If a chosen real slug is not available, stop and ask again.
+Every real slug must be detected and `<= xhigh`; `inherit-parent` and `auto` always pass. Stop and re-ask if any slug fails validation.
 
 ### 5. Write the rule
 
-Write `~/.cursor/rules/rstack-models.mdc` with `alwaysApply: true`, the `# defaults: 3` line, a `# budget` line with the chosen label and the effort that label names, and one line per role, using the same labels `rstack-mode` uses. Overwrite the whole file so re-runs stay idempotent. Shape:
+Overwrite `~/.cursor/rules/rstack-models.mdc` idempotently with `alwaysApply: true`, `# defaults: 3`, `# budget`, and every role line matching `rstack-mode`:
 
 ```
 ---
@@ -69,4 +69,4 @@ interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-
 
 ### 6. Confirm
 
-Tell the user the rule was written and that it applies to new sessions. Re-running this skill updates it. Note that in Claude Code and Codex, per-role model overrides are managed through each harness's native agent configuration rather than `~/.cursor/rules/`.
+Confirm the rule was written, applies to new sessions, and updates on re-run. Note that Claude Code and Codex configure models via their own agent settings rather than `~/.cursor/rules/`.

@@ -6,50 +6,38 @@ disable-model-invocation: true
 
 # Blast radius
 
-Find what a change silently breaks outside the diff before you trust new numbers or launch expensive runs.
+Find what a change silently breaks outside the diff before trusting new numbers or launching runs. Companion to `how` (what it does) and `why` (why it is shaped that way): grep finds callers; this finds silent breakage that never throws an exception and corrupts comparisons, checkpoints, or tables.
 
-Companion to `how` and `why`. `how` explains what the code does. `why` explains why it is shaped that way. `blast-radius` finds silent downstream breakage that grep misses.
+## Prove the safety fact
 
-Listing callers is not the job. The job is the breakage that never throws an exception and quietly invalidates comparisons, checkpoints, or paper tables.
+A plausible-sounding writeup is worthless. Find the 1-2 facts safety depends on and push each as far down this ladder as is cheap, stating where you stopped:
 
-## Do not trust your own writeup
-
-A blast-radius writeup that sounds plausible is worthless. Find the one or two facts the change's safety depends on and prove them by running code.
-
-### How sure are you
-
-For each safety-critical fact, push it as far down this ladder as is cheap, and state where you stopped:
-
-1. You said so. Worthless on its own.
-2. You pointed at the line (`file:line` or installed library source).
-3. You walked the failure path step by step and showed it cannot reach.
-4. You ran it. A small script or test exercises the real code and fails loud if you are wrong.
-5. You verified it end-to-end on the real pipeline, checkpoint, or dataset slice.
-
-Step 4 is usually a short local script that loads the real config, model, checkpoint, or C++ extension and checks exact outputs.
+1. Claimed only (worthless alone).
+2. Cited exact `file:line` or installed library source.
+3. Walked the failure path step by step and showed it is unreachable.
+4. Ran a small local script/test calling the real config, model, checkpoint, or C++ extension that fails loud if wrong.
+5. Verified end-to-end on the real pipeline, checkpoint, or dataset slice.
 
 ## Steps
 
-1. **Read the full change.** Inspect the diff, changed/deleted symbols, config defaults, and implicit side effects (order of operations, dtype promotion, state mutations).
-2. **Find the one fact safety depends on.** Most risky-looking changes are safe because of a single invariant (for example, "the refactored collate function produces bitwise-identical padded tensors and masks for every batch length"). Identify that fact first and spend your effort proving or refuting it.
-3. **Hunt where grep stops.** Check research failure surfaces that symbol search misses:
-   - **Cached artifacts and checkpoints:** serialized tensors, token caches, preprocessed datasets, state_dict keys, buffer shapes, or binary C++ layouts written by older commits.
-   - **RNG and determinism:** changes in random call order, worker seeding, or data shuffling that silently alter trajectories or split assignments.
-   - **Tensor semantics:** implicit broadcasting, silent dtype casts (`fp32` -> `bf16` or `int64` -> `int32`), reduction axis/mean-vs-sum changes, contiguous/stride assumptions in C++/CUDA extensions.
-   - **Evaluation and baseline parity:** shared helpers called by both your method and baselines, metric aggregation, train/val/test split boundaries, plotting/table scripts reading log column names.
-   - **External dependencies:** pinned PyTorch/CUDA/NumPy/library behavior in the actual installed environment.
-4. **Be honest about each risk.** Estimate likelihood and impact (wrong paper number vs loud crash). Keep confirmed risks; list checked-and-cleared items separately with `file:line` citations. Never invent a caller or API.
-5. **Prove the key fact by running code.** Write and run a small local check against the real code/data/checkpoint and paste its output verbatim.
-6. **Fan out for wide changes.** For a sweeping pipeline change, run it as an `arena` across models so different models catch different blind spots.
+1. **Read the change.** Inspect the diff, changed/deleted symbols, config defaults, and implicit side effects (op order, dtype promotion, state mutation).
+2. **Identify the key safety fact.** Most risky diffs hinge on one invariant (e.g., "the refactored collate function produces bitwise-identical padded tensors and masks for every batch length"). Focus here before listing maybes.
+3. **Check failure surfaces grep misses:**
+   - **Caches & checkpoints:** serialized tensors, token caches, preprocessed data, `state_dict` keys, buffer shapes, or binary C++ layouts from older commits.
+   - **RNG & determinism:** altered random call order, worker seeding, or shuffling changing trajectories or splits.
+   - **Tensor semantics:** implicit broadcasting, silent dtype casts (`fp32` -> `bf16`, `int64` -> `int32`), reduction axis/mean-vs-sum changes, contiguous/stride assumptions in C++/CUDA.
+   - **Eval & baselines:** shared helpers used by both method and baselines, metric aggregation, split boundaries, plotting/table scripts reading log columns.
+   - **Dependencies:** pinned PyTorch/CUDA/NumPy/library behavior in the installed environment.
+4. **Assess risks honestly.** Estimate likelihood and impact (wrong paper number vs loud crash). Separate confirmed risks from checked-and-cleared items with `file:line` citations; never invent callers or APIs.
+5. **Prove it by running code.** Run a small local check against real code/data/checkpoints and paste output verbatim.
+6. **Fan out wide changes.** For sweeping pipeline edits, run as an `arena` across models so each catches different blind spots.
 
-## What to hand back
+## Output
 
-- **What it does.** What changed, including implicit behavioral effects.
-- **The one fact it is safe because of.** State it, report how far down the 1-5 ladder you proved it, and paste the proof (or mark it **unproven**).
-- **Confirmed risks.** How each breaks, `file:line`, likelihood and impact (including whether prior checkpoints/results are invalidated), and proof or check command.
-- **Cleared.** What you checked and why it is safe.
-- **Before launching runs / trusting results.** The cheapest executable check or assertion that guards the real risk, including any script you wrote.
+Write through `unslop`, citing real files and outputs:
 
-Write through `unslop` and cite real files and outputs.
-
-**Reply:** the writeup above, with the key safety fact either proven or marked unproven.
+- **What it does:** changes plus implicit behavioral effects.
+- **Key safety fact:** the invariant, ladder level (1-5), and verbatim proof (or **unproven**).
+- **Confirmed risks:** failure mode, `file:line`, likelihood/impact (including invalidated checkpoints/results), and proof/check command.
+- **Cleared:** checked items and why they are safe.
+- **Before launching runs / trusting results:** cheapest executable check or assertion guarding the real risk, including any script written.
