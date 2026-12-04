@@ -91,7 +91,7 @@ Playbooks are step lists inside `/rstack-mode`, not standalone slash commands. D
 
 - Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Authoring a skill, Autonomous run, Session pickup, Pause safely, Multi-phase plan.
 
-Principles are 17 one-rule skills (`principle-*`) indexed inside `/rstack-mode`. Steer by name, such as "apply explain the number before claiming that speedup", or load `/principle-<name>` directly.
+Principles are 14 one-rule skills (`principle-*`) indexed inside `/rstack-mode`. Steer by name, such as "apply explain the number before claiming that speedup", or load `/principle-<name>` directly.
 
 ## Fix a run that went wrong
 

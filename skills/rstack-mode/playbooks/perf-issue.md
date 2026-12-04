@@ -13,7 +13,7 @@
    7. Do it cheaper. Move hot loops to C++/CUDA/Triton, tighten data layouts/dtypes, or improve algorithmic complexity.
 
    When an earlier mantra meets the target, stop.
-3. **Plan and implement one change at a time.** If the change crosses a function boundary in paper-grade code, run **architect** first. Delegate implementation to a subagent using your configured `perf-issue` model (default `claude-opus-5-5-xhigh-fast`). Pick each subagent's reasoning level per the Subagents section. Review the diff. Verify each attempt before trying the next (**sequence-verifiable-units**).
+3. **Plan and implement one change at a time.** If the change crosses a function boundary in paper-grade code, run **architect** first. Delegate implementation to a subagent using your configured `perf-issue` model (default `claude-opus-5-5-xhigh-fast`). Pick each subagent's reasoning level per the Subagents section. Review the diff. Verify each attempt before trying the next.
 4. **Verify both speed and numerical equivalence.** Re-run the exact benchmark harness (alternating before/after where possible, matching warmup and CUDA synchronization) and compare outputs against the step 1 reference. State the tolerance (`rtol`/`atol` or bitwise identity) explicitly. A speedup that silently changes gradients, loss scaling, or precision semantics is a bug, not a win.
 5. **Record provenance.** Commit the verified change with the before/after numbers, run count, hardware, limiter, and equivalence tolerance in the commit message or notes.
 

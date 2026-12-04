@@ -8,7 +8,7 @@ Every change was committed in grouped commits on top of the untouched upstream b
 
 | Path (upstream → RStack) | Decision | Reason / What changed |
 |---|---|---|
-| `skills/poteto-mode/SKILL.md` → `skills/rstack-mode/SKILL.md` | **Rename + Rewrite** | Renamed entry skill to `rstack-mode` targeting `lab-agent`. Added explicit Exploratory vs Paper-grade lifecycles, pre-flight smoke check rule, research pause gates (expensive compute jobs, deleting checkpoints/results, altering eval protocols), and updated the 17-principle index and 14-playbook list. |
+| `skills/poteto-mode/SKILL.md` → `skills/rstack-mode/SKILL.md` | **Rename + Rewrite** | Renamed entry skill to `rstack-mode` targeting `lab-agent`. Added explicit Exploratory vs Paper-grade lifecycles, pre-flight smoke check rule, research pause gates (expensive compute jobs, deleting checkpoints/results, altering eval protocols), and updated the 14-principle index and 14-playbook list. |
 | `skills/poteto-mode/worker.md` → `skills/rstack-mode/worker.md` | **Rewrite** | Removed PR title/body/draft rules; added research stop conditions (expensive runs, deleting checkpoints/data, changing eval splits/metrics) and evidence-file pointers. |
 | `skills/poteto-mode/references/bugbot-triage.md` | **Delete** | Only used by the deleted PR babysitting workflow. |
 | `skills/poteto-mode/scripts/watch-pr/*`, `bootstrap.ts`, `package.json`, `bun.lock` | **Delete** | GitHub PR/stack polling CLI used only by deleted PR workflows. |
@@ -100,12 +100,12 @@ Every change was committed in grouped commits on top of the untouched upstream b
 | `principle-make-operations-idempotent` | **Delete** | Distributed-systems/ops reconciliation rule; unnecessary overhead outside standard checkpointing. |
 | `principle-migrate-callers-then-delete-legacy-apis` | **Delete** | Monorepo internal-API deprecation rule; deleting stale scripts/paths is already covered by `subtract-before-you-add` and `laziness-protocol`. |
 | `principle-minimize-reader-load` | **Keep** | Transfers unchanged. |
-| `principle-model-the-domain` | **Keep** | Transfers unchanged. |
+| `principle-model-the-domain` | **Delete** | Pushes state machines, reducers, and registries that encourage over-engineering in research scripts. |
 | `principle-outcome-oriented-execution` | **Delete** | Enterprise multi-sprint migration rule; does not fit research repos and conflicts with small verifiable steps. |
 | `principle-prove-it-works` | **Keep** | Transfers unchanged. |
 | `principle-redesign-from-first-principles` | **Keep** | Transfers unchanged. |
-| `principle-separate-before-serializing-shared-state` | **Keep** | Transfers unchanged. |
-| `principle-sequence-verifiable-units` | **Keep** | Transfers unchanged. |
+| `principle-separate-before-serializing-shared-state` | **Delete** | Removed per triage; isolated worktrees and output directories remain directly specified in playbooks where needed. |
+| `principle-sequence-verifiable-units` | **Delete** | Removed per triage; small checked steps remain directly specified in playbooks where needed. |
 | `principle-subtract-before-you-add` | **Keep** | Transfers unchanged. |
 | `principle-test-behavior-not-implementation` | **Delete** | Production black-box API testing rule; in ML/systems research, white-box checks on internal tensors, gradients, and masks are often essential. |
 

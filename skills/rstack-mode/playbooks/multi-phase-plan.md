@@ -4,7 +4,7 @@
 
 1. **Skip for trivial work.** When the task is one or two files with an obvious approach, say so and stop.
 2. **Settle open empirical or design forks cheaply first.** Prototype ambiguous choices on a tiny setup per `playbooks/prototype.md` before writing the plan. Ask the user only about research-direction, scope, or compute-budget calls that no cheap run can settle.
-3. **Write the plan file.** Open with the research goal or claim, the lifecycle (exploratory vs paper-grade), the phase IDs in dependency order, and the dependency graph (which phases can run in parallel in isolated directories/worktrees, which block others, and which files or datasets each touches). Then write one section per phase (**sequence-verifiable-units**):
+3. **Write the plan file.** Open with the research goal or claim, the lifecycle (exploratory vs paper-grade), the phase IDs in dependency order, and the dependency graph (which phases can run in parallel in isolated directories/worktrees, which block others, and which files or datasets each touches). Then write one section per phase, each ending in a checkable state:
    - Dependencies and inputs (exact commit/data/config prerequisites)
    - Files or scripts edited/created
    - Cheap pre-flight check (local toy run, unit test, shape/leakage assertion)

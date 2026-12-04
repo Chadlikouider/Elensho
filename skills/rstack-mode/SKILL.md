@@ -47,16 +47,10 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Exhaust the Design Space.** An open algorithmic, modeling, or experimental design choice with no clear precedent. Test 2-3 cheap competing variants on a small setup before committing to a full pipeline.
 - **Build the Lever.** Any non-trivial work. Build the rerunnable script or harness that runs or checks it, not by hand. The script is the artifact a co-author or reviewer can rerun.
 
-**Architecture**
-
-- **Model the Domain.** Writing stateful logic, or code that branches heavily on config flags or repeats shape assumptions across files. Encode the domain in a structure (typed config, state machine, registry, boundary, the right container) instead of scattered conditionals.
-- **Separate Before Serializing Shared State.** Concurrent jobs or workers might write the same output dir, checkpoint path, cache file, or git worktree. Give each run its own isolated directory first.
-
 **Verification**
 
 - **Prove It Works.** After a task, before declaring done. Verify against the real artifact (actual tensors, logs, plots, compiled binaries), not a proxy or "it ran without error".
 - **Fix Root Causes.** Debugging. Trace each symptom (NaN loss, metric mismatch, crash, silent wrong average) back to the first place the system went wrong and fix it there. A guard or clamp is a fix only when the state it handles is legitimate.
-- **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, pipeline refactors, runs of similar edits). Break work into small units that each end in a check, verify each before the next, and order commits so the sequence proves itself.
 - **Explain the Number.** Apply before you measure, and before you trust, report, or act on any measured number. Find what limits it, check variance across seeds or runs, and rule out that it measured leakage, a bug, or an untuned baseline.
 
 **Delegation**
