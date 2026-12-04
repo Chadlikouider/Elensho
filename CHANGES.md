@@ -8,7 +8,7 @@ Every change was committed in grouped commits on top of the untouched upstream b
 
 | Path (upstream → RStack) | Decision | Reason / What changed |
 |---|---|---|
-| `skills/poteto-mode/SKILL.md` → `skills/rstack-mode/SKILL.md` | **Rename + Rewrite** | Renamed entry skill to `rstack-mode` targeting `lab-agent`. Added explicit Exploratory vs Paper-grade lifecycles, pre-flight smoke check rule, research pause gates (expensive compute jobs, deleting checkpoints/results, altering eval protocols), and updated the 19-principle index and 14-playbook list. |
+| `skills/poteto-mode/SKILL.md` → `skills/rstack-mode/SKILL.md` | **Rename + Rewrite** | Renamed entry skill to `rstack-mode` targeting `lab-agent`. Added explicit Exploratory vs Paper-grade lifecycles, pre-flight smoke check rule, research pause gates (expensive compute jobs, deleting checkpoints/results, altering eval protocols), and updated the 17-principle index and 14-playbook list. |
 | `skills/poteto-mode/worker.md` → `skills/rstack-mode/worker.md` | **Rewrite** | Removed PR title/body/draft rules; added research stop conditions (expensive runs, deleting checkpoints/data, changing eval splits/metrics) and evidence-file pointers. |
 | `skills/poteto-mode/references/bugbot-triage.md` | **Delete** | Only used by the deleted PR babysitting workflow. |
 | `skills/poteto-mode/scripts/watch-pr/*`, `bootstrap.ts`, `package.json`, `bun.lock` | **Delete** | GitHub PR/stack polling CLI used only by deleted PR workflows. |
@@ -87,7 +87,7 @@ Every change was committed in grouped commits on top of the untouched upstream b
 | `principle-experience-first` | **Delete** | Product/UX tradeoff principle ("user delight", UI polish); does not apply to research claims. |
 | `principle-exhaust-the-design-space` | **Rewrite** | Reframed from novel UI interactions to open algorithmic, modeling, systems, and experimental design forks tested cheaply on toy setups. |
 | `principle-never-block-on-the-human` | **Rewrite** | Kept autonomy for cheap, reversible local edits while adding explicit pause gates for expensive compute jobs, deleting results/checkpoints, changing eval protocols/splits, and touching held-out test sets. |
-| `principle-type-system-discipline` | **Keep** (ref update) | Transfers unchanged to C++/typed Python/schemas; removed link to deleted `typescript-best-practices`. |
+| `principle-type-system-discipline` | **Delete** | Framed around typed web/backend services (branded primitives, RPC payloads, DB rows, generated schemas); poor fit for Python/PyTorch/C++ research code. |
 | `principle-attack-the-premise` | **Keep** | Transfers unchanged. |
 | `principle-boundary-discipline` | **Delete** | Backend rule discouraging internal checks; in PyTorch/NumPy research code, internal shape/dtype/finiteness assertions are often essential. |
 | `principle-build-the-lever` | **Keep** | Transfers unchanged. |
@@ -107,7 +107,7 @@ Every change was committed in grouped commits on top of the untouched upstream b
 | `principle-separate-before-serializing-shared-state` | **Keep** | Transfers unchanged. |
 | `principle-sequence-verifiable-units` | **Keep** | Transfers unchanged. |
 | `principle-subtract-before-you-add` | **Keep** | Transfers unchanged. |
-| `principle-test-behavior-not-implementation` | **Keep** | Transfers unchanged. |
+| `principle-test-behavior-not-implementation` | **Delete** | Production black-box API testing rule; in ML/systems research, white-box checks on internal tensors, gradients, and masks are often essential. |
 
 ## Agents, Automations, Docs & Metadata
 

@@ -50,7 +50,6 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 **Architecture**
 
 - **Model the Domain.** Writing stateful logic, or code that branches heavily on config flags or repeats shape assumptions across files. Encode the domain in a structure (typed config, state machine, registry, boundary, the right container) instead of scattered conditionals.
-- **Type System Discipline.** Designing types or signatures in any typed code (C++, typed Python, schemas). Make illegal states unrepresentable, brand semantic primitives, parse external configs and data at boundaries.
 - **Separate Before Serializing Shared State.** Concurrent jobs or workers might write the same output dir, checkpoint path, cache file, or git worktree. Give each run its own isolated directory first.
 
 **Verification**
@@ -58,7 +57,6 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Prove It Works.** After a task, before declaring done. Verify against the real artifact (actual tensors, logs, plots, compiled binaries), not a proxy or "it ran without error".
 - **Fix Root Causes.** Debugging. Trace each symptom (NaN loss, metric mismatch, crash, silent wrong average) back to the first place the system went wrong and fix it there. A guard or clamp is a fix only when the state it handles is legitimate.
 - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, pipeline refactors, runs of similar edits). Break work into small units that each end in a check, verify each before the next, and order commits so the sequence proves itself.
-- **Test Behavior, Not Implementation.** Writing, changing, or keeping a test. Assert observable outputs and mathematical invariants, so the test fails when behavior breaks and keeps passing when only internals change.
 - **Explain the Number.** Apply before you measure, and before you trust, report, or act on any measured number. Find what limits it, check variance across seeds or runs, and rule out that it measured leakage, a bug, or an untuned baseline.
 
 **Delegation**
