@@ -76,7 +76,7 @@ Every change was committed in grouped commits on top of the untouched upstream b
 | `reframe` | **Keep** | Teaching expert cross-field terminology with verified citations transfers unchanged. |
 | `sharpen` | **Keep** | Deepening a prompt with rawer sources and external checks transfers unchanged. |
 | `swarm` | **Keep** (ref update) | Parallel fan-out/aggregate transfers unchanged; updated `rstack-models.mdc` and `rstack-mode` references. |
-| `tdd` | **Keep** | Cheap failing regression test before fixing a bug (skipping when impractical) transfers unchanged. |
+| `tdd` | **Rewrite** | Rebuilt for Python/PyTorch/C++ research regression tests (analytical cases, naive references, `gradcheck`, microbatch/mask/leakage invariants, explicit tolerances and seeds, lifecycle skip criteria). |
 | `teach` | **Keep** | Progressive plain-English explanation with step-by-step diagrams transfers unchanged. |
 | `unslop` | **Keep** | Cutting AI writing tells transfers unchanged. |
 

@@ -1,42 +1,50 @@
 ---
 name: tdd
-description: "Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an obvious cheap local test target. Skip when the test path is unclear, expensive, integration-heavy, or not requested."
+description: "Lock down a numerical, algorithmic, data-pipeline, or C++/PyTorch bug with a cheap, deterministic failing regression test before fixing it. Use for /tdd, when the user asks for a regression test, or when a paper-grade bug has a fast local repro (synthetic tensors, reference oracle, gradcheck, split/leakage check). Skip for throwaway scratch code or slow training runs."
 disable-model-invocation: true
 ---
 
-# TDD Bug Fix
+# TDD for research code
 
-When fixing a bug with a clear, cheap test path, make the broken behavior executable before changing production code. The goal is a focused regression test that fails before the fix and passes after it.
+When fixing a bug in paper-grade code with a cheap, deterministic local repro, turn the broken invariant into an executable failing test before editing the implementation. The goal is a fast regression test that fails on the bug and passes on the fix, catching silent errors that never crash.
 
-Do not force a test when it would be impractical. If the available test would require broad harness setup, brittle mocks, slow end-to-end infrastructure, production-only state, vague reproduction steps, or large unrelated fixture churn, skip adding a new test and use the closest useful verification instead.
+Skip formal tests for disposable exploratory scripts, or when testing would require full datasets, multi-epoch training, cluster/multi-GPU setup, or brittle mocks. In those cases, use the smallest runnable repro script instead.
+
+## Good research test oracles
+
+Derive the expected result independently from the code under test. Good local checks for Python, PyTorch, and C++ research code include:
+
+- **Small analytical cases.** Hand-computed outputs on tiny tensors (e.g. shape `(2, 4)`), edge lengths (0, 1, uneven last batch), or known closed-form identities.
+- **Slow naive reference.** Compare a vectorized, fused, or C++/CUDA implementation against a straightforward pure-Python or NumPy loop on fixed-seed inputs, checking both outputs and gradients.
+- **Mathematical and pipeline invariants.** `torch.autograd.gradcheck` or finite differences in `float64`, equivalence between one batch of size `B` and `K` accumulated microbatches of size `B/K`, padding-mask invariance (changing masked tokens does not change output or gradients), and disjoint train/val/test ID checks.
+- **Determinism and state contracts.** Fixed-seed reproducibility, checkpoint save/reload equivalence, non-contiguous tensor strides, and explicit dtype handling (`fp32`, `bf16`, `int64`).
 
 ## Workflow
 
-1. **Understand the bug.** Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.
-2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test already used for that codepath. If no practical test path is obvious, do not create one from scratch just to satisfy the workflow.
-3. **Write the failing test first.** Add the smallest focused test that would have caught the bug. The test should encode intended behavior, not mirror the current implementation.
-4. **Run the new test before fixing.** Confirm it fails for the intended reason. If it passes or fails for an unrelated reason, correct the test or reproduction before editing the implementation.
-5. **Fix the bug.** Make the smallest production change that satisfies the intended behavior while preserving nearby contracts.
-6. **Rerun the regression test.** Confirm the test now passes.
+1. **Pin the broken invariant.** State the exact mathematical, numerical, or data contract that failed and the smallest synthetic input that triggers it.
+2. **Choose the narrowest fast target.** Add the test to the closest existing `pytest` or C++ test target (or create a small focused test file if paper-grade code has none yet). Keep runtime to seconds on CPU or a single local GPU with no external downloads.
+3. **Write the failing test first.** Fix the RNG seed, construct minimal synthetic inputs, and assert the exact expected value or invariant with explicit `rtol`/`atol` tolerances. White-box assertions on intermediate tensors, masks, or gradients are encouraged when they directly catch silent corruption.
+4. **Run it before fixing.** Confirm it fails for the exact bug you diagnosed (not an import error, shape typo, or unrelated crash). Record the failing output.
+5. **Apply the minimal fix.** Make the smallest root-cause fix in the implementation without changing unrelated behavior or hyperparameters.
+6. **Rerun and check nearby contracts.** Confirm the new test passes alongside neighboring tests, and verify whether existing cached artifacts or checkpoints are invalidated.
 
-## If a Failing Test Is Impractical
+## When a formal test is impractical
 
-Use the closest executable regression check instead: a targeted script, manual reproduction command, browser automation, snapshot comparison, log assertion, or focused integration check.
+Use the closest cheap executable check instead: a standalone minimal repro script on a 2-batch slice, a fixed-seed golden-output diff, a C++ micro-harness, or a log assertion.
 
-Prefer no new test over a bad test. A bad test is one that mostly tests mocks, encodes current implementation details, depends on timing or unrelated global state, needs expensive infrastructure for a small fix, or would be deleted immediately after proving the fix.
+Prefer no test over a bad test. A bad test recomputes its expected value using the buggy code, relies on loose tolerances that hide numerical errors, mocks out the real tensor math, or takes minutes and large fixtures to run.
 
 ## Guardrails
 
-- Do not change tests merely to match a wrong implementation.
-- Do not weaken existing assertions unless the expected behavior has genuinely changed and the reason is clear.
-- Keep the regression test focused on the bug. Avoid broad fixture churn or unrelated coverage expansion.
-- If the bug is flaky, make the test deterministic where possible and document the signal being locked down.
-- If the bug exposes a broader class of failures, first land the focused regression path, then consider additional sibling coverage.
+- Never loosen `rtol`/`atol`, relax assertions, or change an expected reference value just to make a failing test pass unless the mathematical specification genuinely changed and you state why.
+- Pin seeds and dtypes explicitly so the regression test never flakes.
+- Keep fixtures tiny and synthetic; never commit large datasets or checkpoints for a unit test.
+- If the bug affects sibling codepaths (for example, both a method and its baseline, or both forward and backward), lock down the primary failure first, then cover the sibling cases.
 
-## Final Response
+## Final response
 
-Report the evidence, not just the outcome:
+Report the concrete evidence:
 
-- Name the failing-before test or executable check and the failure it produced.
-- Name the passing-after test run and any nearby validation performed.
-- If failing-before evidence could not be demonstrated, state why and describe the closest regression check used instead.
+- The exact command and failing-before output of the regression test (or why a formal test was skipped and what minimal repro ran instead).
+- The exact command and passing-after output, including dtypes and tolerances checked.
+- Any sibling codepaths checked or prior results/caches invalidated by the fix.
