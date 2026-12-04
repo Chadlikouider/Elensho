@@ -44,17 +44,14 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Attack the Premise.** Two or more fixes or hypotheses that share one premise have failed the same check. Write the premise down and test it directly before trying another fix that assumes it.
 - **Subtract Before You Add.** Sequencing an addition, refactor, or rewrite. Remove dead code and stale experiment branches first, then build on the simpler base.
 - **Minimize Reader Load.** Reviewing or shaping code that is hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
-- **Outcome-Oriented Execution.** Planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; do not preserve throwaway compatibility states.
 - **Exhaust the Design Space.** An open algorithmic, modeling, or experimental design choice with no clear precedent. Test 2-3 cheap competing variants on a small setup before committing to a full pipeline.
 - **Build the Lever.** Any non-trivial work. Build the rerunnable script or harness that runs or checks it, not by hand. The script is the artifact a co-author or reviewer can rerun.
 
 **Architecture**
 
 - **Model the Domain.** Writing stateful logic, or code that branches heavily on config flags or repeats shape assumptions across files. Encode the domain in a structure (typed config, state machine, registry, boundary, the right container) instead of scattered conditionals.
-- **Boundary Discipline.** Wiring config parsing, dataset loading, CLI arguments, or external adapters. Guards at system boundaries, trust internal shapes/types, keep core math and algorithms pure.
 - **Type System Discipline.** Designing types or signatures in any typed code (C++, typed Python, schemas). Make illegal states unrepresentable, brand semantic primitives, parse external configs and data at boundaries.
 - **Make Operations Idempotent.** Designing training loops, checkpointing, data preprocessing, or SLURM jobs that run amid preemptions, crashes, and retries. Converge to the same end state with atomic writes.
-- **Migrate Callers Then Delete Legacy APIs.** Introducing a new pipeline or metric API while old callers exist. Migrate and delete in one wave so stale paths cannot silently produce paper numbers.
 - **Separate Before Serializing Shared State.** Concurrent jobs or workers might write the same output dir, checkpoint path, cache file, or git worktree. Give each run its own isolated directory first.
 
 **Verification**

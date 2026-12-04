@@ -60,7 +60,6 @@ The default answer is `/rstack-mode`, which routes to playbooks and calls other 
 | Trace why a codebase, hyperparameter, or experiment is shaped this way | [`/why`](../why/SKILL.md) |
 | Understand a subsystem, algorithm, or diff explained plainly with progressive diagrams | [`/teach`](../teach/SKILL.md) |
 | Rebuild context across recent chats, git history, and experiment logs on a topic | [`/recall`](../recall/SKILL.md) |
-| Catch up on what changed in this chat since their last message, with plots and waiting decisions | [`/ketchup`](../ketchup/SKILL.md) |
 | Check what a pipeline or code change could silently break downstream and prove the key safety fact | [`/blast-radius`](../blast-radius/SKILL.md) |
 | Design data shapes, interfaces, and module boundaries before paper-grade implementation | [`/architect`](../architect/SKILL.md) |
 | Spawn parallel competing attempts at a hard design or script and graft the best parts | [`/arena`](../arena/SKILL.md) |
@@ -83,7 +82,7 @@ Close calls:
 - `/how` explains what the code does. `/why` explains the reasons from commits, configs, and logs. `/teach` runs one or both and explains the result plainly.
 - `/arena` gives every worker the same brief and merges the best parts. `/swarm` partitions work into slices or runs a race and returns one consolidated report.
 - `/interrogate` adversarially attacks experiment code, evaluation setups, or paper claims. `/blast-radius` traces silent downstream breakage outside a diff (caches, seeds, dtypes, shared loaders) and proves the one fact that makes a change safe.
-- `/recall` rebuilds context across recent chats and local experiment records. `/ketchup` covers only this chat since the user's last message. Resuming one specific prior chat or branch is the Session pickup playbook.
+- `/recall` rebuilds context across recent chats and local experiment records. Resuming one specific prior chat or branch is the Session pickup playbook.
 - `/figure-it-out` designs a custom multi-phase run. The Autonomous run playbook drives one defined exit predicate to completion.
 
 ## Playbooks and principles
@@ -92,7 +91,7 @@ Playbooks are step lists inside `/rstack-mode`, not standalone slash commands. D
 
 - Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Authoring a skill, Autonomous run, Session pickup, Pause safely, Multi-phase plan.
 
-Principles are 23 one-rule skills (`principle-*`) indexed inside `/rstack-mode`. Steer by name, such as "apply explain the number before claiming that speedup", or load `/principle-<name>` directly.
+Principles are 20 one-rule skills (`principle-*`) indexed inside `/rstack-mode`. Steer by name, such as "apply explain the number before claiming that speedup", or load `/principle-<name>` directly.
 
 ## Fix a run that went wrong
 

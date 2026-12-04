@@ -42,6 +42,5 @@ Swap in real paths, configs, and done checks. Informal wording works.
 
 - `/rstack-mode run local debugging on <repro> until the assertion passes. keep a decision log in decisions.tsv. do not submit SLURM jobs. stop after 6 failed hypotheses and explain why.`
 - `/show-me-your-work audit decisions.tsv and summarize what happened.` Read its Attention section first.
-- `/ketchup` catches you up on this chat since your last message and lists every decision waiting on you.
 - `/reflect capture what went wrong in this session so our skills catch it next time.`
 - `/bro` restates the last reply in plain words.

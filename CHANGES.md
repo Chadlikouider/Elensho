@@ -8,7 +8,7 @@ Every change was committed in grouped commits on top of the untouched upstream b
 
 | Path (upstream → RStack) | Decision | Reason / What changed |
 |---|---|---|
-| `skills/poteto-mode/SKILL.md` → `skills/rstack-mode/SKILL.md` | **Rename + Rewrite** | Renamed entry skill to `rstack-mode` targeting `lab-agent`. Added explicit Exploratory vs Paper-grade lifecycles, pre-flight smoke check rule, research pause gates (expensive compute jobs, deleting checkpoints/results, altering eval protocols), and updated the 23-principle index and 14-playbook list. |
+| `skills/poteto-mode/SKILL.md` → `skills/rstack-mode/SKILL.md` | **Rename + Rewrite** | Renamed entry skill to `rstack-mode` targeting `lab-agent`. Added explicit Exploratory vs Paper-grade lifecycles, pre-flight smoke check rule, research pause gates (expensive compute jobs, deleting checkpoints/results, altering eval protocols), and updated the 20-principle index and 14-playbook list. |
 | `skills/poteto-mode/worker.md` → `skills/rstack-mode/worker.md` | **Rewrite** | Removed PR title/body/draft rules; added research stop conditions (expensive runs, deleting checkpoints/data, changing eval splits/metrics) and evidence-file pointers. |
 | `skills/poteto-mode/references/bugbot-triage.md` | **Delete** | Only used by the deleted PR babysitting workflow. |
 | `skills/poteto-mode/scripts/watch-pr/*`, `bootstrap.ts`, `package.json`, `bun.lock` | **Delete** | GitHub PR/stack polling CLI used only by deleted PR workflows. |
@@ -62,7 +62,7 @@ Every change was committed in grouped commits on top of the untouched upstream b
 | `correct` | **Rewrite** | Replaced CI/PR hooks with paper-grade local structural guards (strict config schemas, shape/dtype/leakage assertions, pre-flight smoke checks). |
 | `figure-it-out` | **Rewrite** | Scaled rigor to exploratory vs paper-grade lifecycle, added compute/protocol pause gates, and aligned provenance with `decisions.tsv`. |
 | `interrogate` | **Rewrite** | Added two adversarial modes: **Code & Experiment** (runnable probes for leakage, seed bugs, broken baselines, C++/CUDA edge cases) and **Claims & Draft** (sceptical peer-reviewer audit of LaTeX claims/tables against real code, configs, and raw logs). |
-| `ketchup` | **Rewrite** | Reframed catch-up around experiment outcomes, embedded plots/figures, silent bugs fixed, and pending research/compute decisions. |
+| `ketchup` | **Delete** | Chat-summary/approval brief built for managing parallel cloud PR agents; redundant with `show-me-your-work` and `recall`. |
 | `recall` | **Rewrite** | Replaced Slack/tickets/prod-error sweeps with local research records (git history, `decisions.tsv`, configs, run logs, LaTeX drafts) and research status tags. |
 | `show-me-your-work` | **Rewrite** | Adapted append-only `decisions.tsv` guidance and cross-model review to experiment provenance (commit SHA, config, seed, raw log path, logging negative results and reverts); preserved `scripts/log.sh` and TSV template compatibility. |
 | `technical-writing` | **Rewrite** | Rebuilt from scratch for academic CS writing (LaTeX papers, abstracts, method/evaluation sections, self-contained figure/table captions, limitations, rebuttals, talks, and code-to-notation alignment). |
@@ -89,7 +89,7 @@ Every change was committed in grouped commits on top of the untouched upstream b
 | `principle-never-block-on-the-human` | **Rewrite** | Kept autonomy for cheap, reversible local edits while adding explicit pause gates for expensive compute jobs, deleting results/checkpoints, changing eval protocols/splits, and touching held-out test sets. |
 | `principle-type-system-discipline` | **Keep** (ref update) | Transfers unchanged to C++/typed Python/schemas; removed link to deleted `typescript-best-practices`. |
 | `principle-attack-the-premise` | **Keep** | Transfers unchanged. |
-| `principle-boundary-discipline` | **Keep** | Transfers unchanged. |
+| `principle-boundary-discipline` | **Delete** | Backend rule discouraging internal checks; in PyTorch/NumPy research code, internal shape/dtype/finiteness assertions are often essential. |
 | `principle-build-the-lever` | **Keep** | Transfers unchanged. |
 | `principle-encode-lessons-in-structure` | **Keep** | Transfers unchanged. |
 | `principle-explain-the-number` | **Keep** | Transfers unchanged. |
@@ -98,10 +98,10 @@ Every change was committed in grouped commits on top of the untouched upstream b
 | `principle-guard-the-context-window` | **Keep** | Transfers unchanged. |
 | `principle-laziness-protocol` | **Keep** | Transfers unchanged. |
 | `principle-make-operations-idempotent` | **Keep** | Transfers unchanged. |
-| `principle-migrate-callers-then-delete-legacy-apis` | **Keep** | Transfers unchanged. |
+| `principle-migrate-callers-then-delete-legacy-apis` | **Delete** | Monorepo internal-API deprecation rule; deleting stale scripts/paths is already covered by `subtract-before-you-add` and `laziness-protocol`. |
 | `principle-minimize-reader-load` | **Keep** | Transfers unchanged. |
 | `principle-model-the-domain` | **Keep** | Transfers unchanged. |
-| `principle-outcome-oriented-execution` | **Keep** | Transfers unchanged. |
+| `principle-outcome-oriented-execution` | **Delete** | Enterprise multi-sprint migration rule; does not fit research repos and conflicts with small verifiable steps. |
 | `principle-prove-it-works` | **Keep** | Transfers unchanged. |
 | `principle-redesign-from-first-principles` | **Keep** | Transfers unchanged. |
 | `principle-separate-before-serializing-shared-state` | **Keep** | Transfers unchanged. |
