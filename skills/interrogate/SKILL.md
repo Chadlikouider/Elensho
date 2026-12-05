@@ -19,7 +19,7 @@ Restate the intent/claims via **in-your-own-words** from the prompt, commits, co
 
 ## Fan out
 
-Run **arena** Phase A (steps 3-4) and Phase B with four changes: read `interrogate reviewers` from `~/.cursor/rules/rstack-models.mdc` instead of `arena runners`; copy uncommitted edits into each worktree (Code mode; Claims mode can run read-only on the workspace); spawn each adversary as `generalPurpose`; pass scope, restated intent, and the matching brief:
+Run **arena** Phase A (steps 3-4) and Phase B with four changes: read `interrogate reviewers` from `~/.cursor/rules/elensho-models.mdc` instead of `arena runners`; copy uncommitted edits into each worktree (Code mode; Claims mode can run read-only on the workspace); spawn each adversary as `generalPurpose`; pass scope, restated intent, and the matching brief:
 
 **Code & Experiment brief:**
 

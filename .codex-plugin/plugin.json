@@ -1,16 +1,16 @@
 {
-    "name": "rstack",
-    "version": "0.0.1",
-    "description": "Go deep to go fast. rstack helps you write less code of higher quality through rigorous agent workflows you can parallelize with confidence.",
+    "name": "elensho",
+    "version": "0.0.5",
+    "description": "Go deep to go fast. elensho helps you write less code of higher quality through rigorous agent workflows you can parallelize with confidence.",
     "author": {
       "name": "Kouider Chadli"
     },
-    "homepage": "https://github.com/Chadlikouider/rstack",
-    "repository": "https://github.com/Chadlikouider/rstack",
+    "homepage": "https://github.com/Chadlikouider/elensho",
+    "repository": "https://github.com/Chadlikouider/elensho",
     "license": "MIT",
     "keywords": [
-      "rstack",
-      "rstack-mode",
+      "elensho",
+      "elensho-mode",
       "research",
       "workflow",
       "principles",
@@ -20,15 +20,15 @@
     ],
     "skills": "./skills/",
     "interface": {
-      "displayName": "rstack",
+      "displayName": "elensho",
       "shortDescription": "Rigorous agent workflows for less, better code",
-      "longDescription": "Go deep to go fast. rstack helps you write less code of higher quality through rigorous agent workflows you can parallelize with confidence.",
+      "longDescription": "Go deep to go fast. elensho helps you write less code of higher quality through rigorous agent workflows you can parallelize with confidence.",
       "developerName": "Kouider Chadli",
       "category": "Productivity",
-      "websiteURL": "https://github.com/Chadlikouider/rstack",
+      "websiteURL": "https://github.com/Chadlikouider/elensho",
       "defaultPrompt": [
-        "Use rstack to plan this change before writing any code.",
-        "Use rstack to review my diff and cut anything unnecessary."
+        "Use elensho to plan this change before writing any code.",
+        "Use elensho to review my diff and cut anything unnecessary."
       ],
       "logo": "./assets/logo.png"
     }

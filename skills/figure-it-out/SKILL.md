@@ -10,7 +10,7 @@ When no single playbook fits, design an auditable, hypothesis-driven workflow fi
 
 ## Start
 
-Open a todolist whose first item is reading **rstack-mode**'s Principles section, then add Phases A-E below.
+Open a todolist whose first item is reading **elensho-mode**'s Principles section, then add Phases A-E below.
 
 ## Phase A: Frame
 
@@ -29,7 +29,7 @@ Decompose into small verifiable phases, riskiest unknowns first. Eval harnesses,
 
 - Build, vet, and run baseline measurements (with spread) on the harness before changing the method.
 - Use **architect** (or **arena** if contested) for major paper-grade interfaces; skip for scratch probes or mechanical work (**laziness-protocol**).
-- Parallelize only across disjoint seams (independent ablations, separate modules, competing prototypes), giving each worker its own worktree and output directory. Set subagent reasoning levels per **rstack-mode**'s Subagents section.
+- Parallelize only across disjoint seams (independent ablations, separate modules, competing prototypes), giving each worker its own worktree and output directory. Set subagent reasoning levels per **elensho-mode**'s Subagents section.
 - Write out the phase list with pre-flight checks and compute-confirmation gates, then insert concrete phases into your todolist between Phases C and D.
 
 ## Phase C: Run the loop

@@ -1,12 +1,12 @@
 ---
-name: rstack-mode
-description: "RStack's research agent style for reproducible experiments, honest baselines, scaled exploratory-vs-paper rigor, unslopped academic prose, and verified work. Use for rstack, /rstack-mode, or requests to work in this style."
+name: elensho-mode
+description: "Elensho's research agent style for reproducible experiments, honest baselines, scaled exploratory-vs-paper rigor, unslopped academic prose, and verified work. Use for elensho, /elensho-mode, or requests to work in this style."
 disable-model-invocation: true
 icon: crown
 color: yellow
 ---
 
-# RStack mode
+# Elensho mode
 
 Bundled skills live at `../<name>/SKILL.md`, so put this file's absolute path in every `lab-agent` prompt.
 
@@ -79,9 +79,9 @@ Read the full leaf skill (`principle-<kebab-title>`) whenever you apply a princi
 
 ## Subagents
 
-**Use `subagent_type: "lab-agent"`** for subagents spawned directly inside playbook steps (the chat receiving `/rstack-mode` runs the playbook itself; routed skills like `interrogate` and `swarm` set their own `subagent_type`).
+**Use `subagent_type: "lab-agent"`** for subagents spawned directly inside playbook steps (the chat receiving `/elensho-mode` runs the playbook itself; routed skills like `interrogate` and `swarm` set their own `subagent_type`).
 
-**Task defaults:** `run_in_background: true`, agent mode (readonly strips MCP), file pointers rather than inlined bulk, and explicit per-role models. On Cursor, `~/.cursor/rules/rstack-models.mdc` (written by `/setup-rstack`) overrides defaults below and in routed skills (`arena`, `swarm`, `interrogate`). Missing lines keep defaults. For `inherit-parent` or `auto`, omit `model` and spawn `generalPurpose` (since `lab-agent` defaults to Opus 5.5). Role mapping: code playbooks read their own line (`feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`), prose/judgment reads `judgment and prose`, trivial mechanical edits and verification read `swarm workers`. If the rule lacks `# defaults: 3`, keep honoring its lines and tell the user once per session to rerun `/setup-rstack`. In Claude Code and Codex, use native subagent spawning with the same role separation and brief structure.
+**Task defaults:** `run_in_background: true`, agent mode (readonly strips MCP), file pointers rather than inlined bulk, and explicit per-role models. On Cursor, `~/.cursor/rules/elensho-models.mdc` (written by `/setup-elensho`) overrides defaults below and in routed skills (`arena`, `swarm`, `interrogate`). Missing lines keep defaults. For `inherit-parent` or `auto`, omit `model` and spawn `generalPurpose` (since `lab-agent` defaults to Opus 5.5). Role mapping: code playbooks read their own line (`feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`), prose/judgment reads `judgment and prose`, trivial mechanical edits and verification read `swarm workers`. If the rule lacks `# defaults: 3`, keep honoring its lines and tell the user once per session to rerun `/setup-elensho`. In Claude Code and Codex, use native subagent spawning with the same role separation and brief structure.
 
 - Code, prose, and judgment: `claude-opus-5-5-xhigh-fast`.
 - Trivial mechanical edits and verification: `claude-opus-5-5-high-fast`.
@@ -89,7 +89,7 @@ Read the full leaf skill (`principle-<kebab-title>`) whenever you apply a princi
 
 **Fable 5.2 exception:** runs outside a panel only if the user explicitly named it or two Opus 5.5 xhigh runs of the same brief failed its check (state which); difficulty alone never qualifies.
 
-**Model effort and fallbacks:** Keep the role's family and adjust effort from `/setup-rstack`'s budget (panel seats keep their listed level; raise one step up to `xhigh` for hardest/subtlest work, lower one step for judgment, two+ steps for routine work; never exceed `xhigh`). Opus 5.5 always uses `-fast`. Gemini runs at `gemini-4-neon-xhigh` unless overridden. If `Task` rejects a slug, never reuse it: fall back to the role line/default, calling skill's fallback, closest valid same-family slug, then omit `model`, and state what happened.
+**Model effort and fallbacks:** Keep the role's family and adjust effort from `/setup-elensho`'s budget (panel seats keep their listed level; raise one step up to `xhigh` for hardest/subtlest work, lower one step for judgment, two+ steps for routine work; never exceed `xhigh`). Opus 5.5 always uses `-fast`. Gemini runs at `gemini-4-neon-xhigh` unless overridden. If `Task` rejects a slug, never reuse it: fall back to the role line/default, calling skill's fallback, closest valid same-family slug, then omit `model`, and state what happened.
 
 You own every subagent's work: review diffs and write your own summary. A second opinion means the same prompt on another vendor's model.
 

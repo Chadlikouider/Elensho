@@ -1,11 +1,11 @@
 {
-    "name": "rstack",
+    "name": "elensho",
     "interface": {
-      "displayName": "rstack"
+      "displayName": "elensho"
     },
     "plugins": [
       {
-        "name": "rstack",
+        "name": "elensho",
         "source": {
           "source": "local",
           "path": "./"

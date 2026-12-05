@@ -1,11 +1,11 @@
 ---
-name: setup-rstack
-description: Configure which models RStack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-rstack, "configure rstack models", "rstack budget", or changing rstack's model choices.
+name: setup-elensho
+description: Configure which models Elensho uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-elensho, "configure elensho models", "elensho budget", or changing elensho's model choices.
 ---
 
-# Setup RStack
+# Setup Elensho
 
-Write `~/.cursor/rules/rstack-models.mdc`, an always-applied rule overriding RStack's per-role model defaults.
+Write `~/.cursor/rules/elensho-models.mdc`, an always-applied rule overriding Elensho's per-role model defaults.
 
 ## Steps
 
@@ -15,7 +15,7 @@ Enumerate model slugs you can pass to `Task` in this session (preferring any har
 
 ### 2. Load current state
 
-Start from step 5's defaults, or load `~/.cursor/rules/rstack-models.mdc` if it exists (treating `# budget` and role lines as current choices). Drop retired roles not in step 5 (`hardest tasks`, `architect runners`, `reflect tooling`, `why investigators`).
+Start from step 5's defaults, or load `~/.cursor/rules/elensho-models.mdc` if it exists (treating `# budget` and role lines as current choices). Drop retired roles not in step 5 (`hardest tasks`, `architect runners`, `reflect tooling`, `why investigators`).
 
 Apply these legacy-default migrations and tell the user which entries changed:
 
@@ -45,14 +45,14 @@ Every real slug must be detected and `<= xhigh`; `inherit-parent` and `auto` alw
 
 ### 5. Write the rule
 
-Overwrite `~/.cursor/rules/rstack-models.mdc` idempotently with `alwaysApply: true`, `# defaults: 3`, `# budget`, and every role line matching `rstack-mode`:
+Overwrite `~/.cursor/rules/elensho-models.mdc` idempotently with `alwaysApply: true`, `# defaults: 3`, `# budget`, and every role line matching `elensho-mode`:
 
 ```
 ---
-description: RStack per-role model choices (overrides skill defaults)
+description: Elensho per-role model choices (overrides skill defaults)
 alwaysApply: true
 ---
-# RStack model configuration. One line per role. Delete a line to fall back to the skill default.
+# Elensho model configuration. One line per role. Delete a line to fall back to the skill default.
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model` and spawn `generalPurpose`). Alias entries in a panel list still count toward its fan-out.
 # defaults: 3
 # budget: large (xhigh)
