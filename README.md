@@ -6,6 +6,8 @@ Agents write code faster than anyone can review it. Most of that code runs. Some
 
 **Elensho** is a research-focused fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (`poteto`). It adapts agent workflows for CS PhD and empirical systems/ML research (Python, PyTorch, C++, SLURM/GPU clusters, and LaTeX) where the deliverable is an evidence-backed claim, not a shipped product feature.
 
+The guide is [`docs/README.md`](docs/README.md).
+
 ## How Elensho works
 
 - **Two code lifecycles.** Exploratory code (`scratch/`, toy benchmarks, quick probes) stays cheap and disposable. Paper-grade code requires single-command reproducibility, explicit seeds and variance, honest baseline parity, and numbers traceable to a commit SHA, exact config, and raw run log.
