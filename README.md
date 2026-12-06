@@ -1,3 +1,7 @@
+<div align="center" style="text-align: center;">
+  <img src="assets/logo.png" alt="Elensho" width="420" style="display: inline-block; position: relative; left: 28px;">
+</div>
+
 # Elensho
 
 > Go deep to go fast.
