@@ -51,7 +51,7 @@ Before handing back a long run, audit this run's stretches (each `start` row, or
 
 ## Cross-model review
 
-Before handing back, spawn a subagent on another vendor's model (never self-review), sized per **elensho-mode**'s Subagents section, to scan the trail and transcript for:
+Before handing back, spawn a subagent on another vendor's model (never self-review), sized per **lab-mode**'s Subagents section, to scan the trail and transcript for:
 
 - Numbers missing seed spread, baseline parity, or traceable commit/config/log pointers.
 - Skipped or unproven pre-flight/verification checks.

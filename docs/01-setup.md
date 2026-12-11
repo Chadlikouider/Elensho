@@ -19,7 +19,7 @@ On Claude Code, add the marketplace and install the plugin:
 /plugin install elensho@elensho
 ```
 
-Claude Code prefixes plugin commands with `/elensho:`. Setup is [`/elensho:setup-elensho`](../skills/setup-elensho/SKILL.md). The front door is [`/elensho:elensho-mode`](../skills/elensho-mode/SKILL.md).
+Claude Code prefixes plugin commands with `/elensho:`. Setup is [`/elensho:setup-elensho`](../skills/setup-elensho/SKILL.md). The front door is [`/elensho:lab-mode`](../skills/lab-mode/SKILL.md).
 
 On Codex, add the marketplace, then install elensho from `/plugins`:
 
@@ -49,6 +49,6 @@ Ask [`/elensho-help`](../skills/elensho-help/SKILL.md) when you want a command a
 - Shorten the `arena runners` and `interrogate reviewers` lists. Each entry is one subagent.
 - Call scratch work exploratory. Save paper-grade rigor for a number you might report. [Lab mode](./02-lab-mode.md) is where you say which.
 
-Next: [Route work through `/elensho-mode`](./02-lab-mode.md).
+Next: [Route work through `/lab-mode`](./02-lab-mode.md).
 
 [Guide](./README.md)

@@ -14,7 +14,7 @@ Every candidate gets the same prompt as its contract.
 
 1. State the artifact each candidate produces.
 2. Derive a rubric of 3-6 concrete, gradeable criteria for Phase D; keep it hidden from candidates.
-3. Read `arena runners` from `~/.cursor/rules/elensho-models.mdc` (default: `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh`). For `auto` or `inherit-parent`, omit `model` and spawn `generalPurpose`. If `Task` rejects a slug, use the nearest valid slug in that family or drop the seat (keep at least two runners) and note it. Family = longest matching prefix among `claude-fable-*`, `claude-*`, `gemini-*` (after stripping leading `cursor-`), else text before the first hyphen. Add seats for more design directions; repeat one model when work is generation-bound rather than judgment-sensitive. Set reasoning levels per **elensho-mode**'s Subagents section.
+3. Read `arena runners` from `~/.cursor/rules/elensho-models.mdc` (default: `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh`). For `auto` or `inherit-parent`, omit `model` and spawn `generalPurpose`. If `Task` rejects a slug, use the nearest valid slug in that family or drop the seat (keep at least two runners) and note it. Family = longest matching prefix among `claude-fable-*`, `claude-*`, `gemini-*` (after stripping leading `cursor-`), else text before the first hyphen. Add seats for more design directions; repeat one model when work is generation-bound rather than judgment-sensitive. Set reasoning levels per **lab-mode**'s Subagents section.
 4. Give each candidate its own output location (git worktree if possible, else `/tmp/arena-<slug>/candidate-<n>/`).
 
 ## Phase B: Fan out

@@ -4,15 +4,15 @@ In this page you run a cheap local check before a GPU or SLURM job, honor the pa
 
 ## A cheap check before the job
 
-[`/elensho-mode`](../skills/elensho-mode/SKILL.md) requires a local pre-flight before multi-GPU training, a SLURM array, or a large sweep. Use a tiny batch and 1-2 steps. Check shape, dtype, loss, the eval path, and the output path.
+[`/lab-mode`](../skills/lab-mode/SKILL.md) requires a local pre-flight before multi-GPU training, a SLURM array, or a large sweep. Use a tiny batch and 1-2 steps. Check shape, dtype, loss, the eval path, and the output path.
 
 ```text
-/elensho-mode paper-grade. 2-step smoke check, batch size 2, seed 0. done when the log shows a finite loss, the right shapes, and the output path. stop before sbatch.
+/lab-mode paper-grade. 2-step smoke check, batch size 2, seed 0. done when the log shows a finite loss, the right shapes, and the output path. stop before sbatch.
 ```
 
-That is the pre-flight inside [Feature](../skills/elensho-mode/playbooks/feature.md), [Hillclimb](../skills/elensho-mode/playbooks/hillclimb.md), and [Autonomous run](../skills/elensho-mode/playbooks/autonomous-run.md), and the expensive job waits until you confirm it.
+That is the pre-flight inside [Feature](../skills/lab-mode/playbooks/feature.md), [Hillclimb](../skills/lab-mode/playbooks/hillclimb.md), and [Autonomous run](../skills/lab-mode/playbooks/autonomous-run.md), and the expensive job waits until you confirm it.
 
-A measured slowdown routes to [Perf issue](../skills/elensho-mode/playbooks/perf-issue.md). Iterating one val metric routes to [Hillclimb](../skills/elensho-mode/playbooks/hillclimb.md), which freezes the val harness and leaves the test set sealed. The same check across many configs is [`/swarm`](../skills/swarm/SKILL.md).
+A measured slowdown routes to [Perf issue](../skills/lab-mode/playbooks/perf-issue.md). Iterating one val metric routes to [Hillclimb](../skills/lab-mode/playbooks/hillclimb.md), which freezes the val harness and leaves the test set sealed. The same check across many configs is [`/swarm`](../skills/swarm/SKILL.md).
 
 ## Pause gates
 
@@ -27,17 +27,17 @@ Pause before:
 
 "Run until done" keeps cheap local iteration inside the compute cap you stated. Deletes and protocol changes wait for your confirmation even inside that cap.
 
-[Pause safely](../skills/elensho-mode/playbooks/pause-safely.md) is how you stop the session. It commits uncommitted edits as one `wip:` commit and writes a resume note.
+[Pause safely](../skills/lab-mode/playbooks/pause-safely.md) is how you stop the session. It commits uncommitted edits as one `wip:` commit and writes a resume note.
 
 ```text
-/elensho-mode paper-grade. keep going until the 2-batch loss matches the hand-reduced reference. local GPU only. log decisions.tsv. no deletes and no split changes.
+/lab-mode paper-grade. keep going until the 2-batch loss matches the hand-reduced reference. local GPU only. log decisions.tsv. no deletes and no split changes.
 ```
 
-That is an [Autonomous run](../skills/elensho-mode/playbooks/autonomous-run.md) inside the cap you set, and [`/show-me-your-work`](../skills/show-me-your-work/SKILL.md) appends `decisions.tsv` with the commit, config, seed, and artifact path.
+That is an [Autonomous run](../skills/lab-mode/playbooks/autonomous-run.md) inside the cap you set, and [`/show-me-your-work`](../skills/show-me-your-work/SKILL.md) appends `decisions.tsv` with the commit, config, seed, and artifact path.
 
 ## Vet a number
 
-Label a single exploratory run as such. A reported number gets the full checklist, including silent errors and proof the measured work actually ran. [Explain the number](../skills/principle-explain-the-number/SKILL.md) asks what else the figure could be, including leakage, a single seed, or an untuned baseline. [Perf issue](../skills/elensho-mode/playbooks/perf-issue.md) and [Hillclimb](../skills/elensho-mode/playbooks/hillclimb.md) both run this checklist.
+Label a single exploratory run as such. A reported number gets the full checklist, including silent errors and proof the measured work actually ran. [Explain the number](../skills/principle-explain-the-number/SKILL.md) asks what else the figure could be, including leakage, a single seed, or an untuned baseline. [Perf issue](../skills/lab-mode/playbooks/perf-issue.md) and [Hillclimb](../skills/lab-mode/playbooks/hillclimb.md) both run this checklist.
 
 ```text
 /benchmark-checklist the val accuracy in runs/seed-0/log.txt. name the seed spread and the limiter before this number enters a table.

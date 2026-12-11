@@ -7,27 +7,27 @@ Swap in real paths, configs, and done checks.
 - `/in-your-own-words <reviewer comment or advisor feedback>`
 - `/sharpen <prompt you are about to send>`
 - `/reframe <informal description of method or problem>`
-- `/elensho-mode investigate why <metric/loss> diverges after step <N>. give logs read and top hypotheses. do not edit code.`
+- `/lab-mode investigate why <metric/loss> diverges after step <N>. give logs read and top hypotheses. do not edit code.`
 - `use /how on <module/C++ ext>, then /why on <threshold/flag>.`
 - `/recall my work on <experiment> from the last two weeks.`
 - `/teach me how <baseline/kernel> works and why it is shaped this way.`
-- `/elensho-mode pick up this branch from decisions.tsv without redoing finished runs.`
+- `/lab-mode pick up this branch from decisions.tsv without redoing finished runs.`
 
 ## Build and debug
 
-- Exploratory: `/elensho-mode exploratory prototype in scratch/ comparing <A> vs <B> on <toy task>. keep it disposable.`
-- Silent bug: `/elensho-mode <symptom, e.g. val loss varies with batch size>. minimal 2-batch repro first, fix root cause, verify.`
-- Regression test: `/elensho-mode repro <indexing/broadcast bug> first; if cheap, /tdd it, then fix and rerun.`
-- Paper-grade: `/elensho-mode paper-grade <method>. seed RNGs, log commit SHA and config, run 10-step smoke test on <small split>, stop before full sweep.`
-- Refactor: `/elensho-mode refactor scratch/<script>.py into paper-grade code with zero numerical change; pin a fixed-seed golden run first.`
-- Perf: `/elensho-mode <step/C++ kernel> takes <time> on <fixture>. profile, fix measured limiter, verify numerical equivalence, show before/after.`
+- Exploratory: `/lab-mode exploratory prototype in scratch/ comparing <A> vs <B> on <toy task>. keep it disposable.`
+- Silent bug: `/lab-mode <symptom, e.g. val loss varies with batch size>. minimal 2-batch repro first, fix root cause, verify.`
+- Regression test: `/lab-mode repro <indexing/broadcast bug> first; if cheap, /tdd it, then fix and rerun.`
+- Paper-grade: `/lab-mode paper-grade <method>. seed RNGs, log commit SHA and config, run 10-step smoke test on <small split>, stop before full sweep.`
+- Refactor: `/lab-mode refactor scratch/<script>.py into paper-grade code with zero numerical change; pin a fixed-seed golden run first.`
+- Perf: `/lab-mode <step/C++ kernel> takes <time> on <fixture>. profile, fix measured limiter, verify numerical equivalence, show before/after.`
 
 ## Iterate and plan
 
-- Hillclimb: `/elensho-mode hillclimb <val metric> on <config>. freeze val harness, never touch test, log in decisions.tsv, ask before runs >10 min.`
-- Design: `/elensho-mode /architect <loader/trainer/evaluator> interface; settle forks with cheap prototypes.`
+- Hillclimb: `/lab-mode hillclimb <val metric> on <config>. freeze val harness, never touch test, log in decisions.tsv, ask before runs >10 min.`
+- Design: `/lab-mode /architect <loader/trainer/evaluator> interface; settle forks with cheap prototypes.`
 - Bakeoff: `/arena design <benchmark harness or C++ kernel> for <constraints>.`
-- Plan: `/elensho-mode multi-phase plan for <paper experiments>: baselines, method, ablations, analysis scripts, pre-flight checks, compute gates.`
+- Plan: `/lab-mode multi-phase plan for <paper experiments>: baselines, method, ablations, analysis scripts, pre-flight checks, compute gates.`
 
 ## Audit and write
 
@@ -40,7 +40,7 @@ Swap in real paths, configs, and done checks.
 
 ## Away and back
 
-- `/elensho-mode debug <repro> locally until assertion passes. log in decisions.tsv. no SLURM jobs. stop after 6 failed hypotheses.`
+- `/lab-mode debug <repro> locally until assertion passes. log in decisions.tsv. no SLURM jobs. stop after 6 failed hypotheses.`
 - `/show-me-your-work audit decisions.tsv and summarize.` (Read Attention first.)
 - `/reflect capture session lessons for our skills.`
 - `/bro` restates the last reply in plain words.

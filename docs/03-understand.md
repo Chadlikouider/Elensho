@@ -28,7 +28,7 @@ In this page you read the code, the record, and your own prompt before anyone ed
 
 ## Pick the thread back up
 
-Recent work across chats is [`/recall`](../skills/recall/SKILL.md). One named branch or chat is the [Session pickup](../skills/elensho-mode/playbooks/session-pickup.md) playbook.
+Recent work across chats is [`/recall`](../skills/recall/SKILL.md). One named branch or chat is the [Session pickup](../skills/lab-mode/playbooks/session-pickup.md) playbook.
 
 ```text
 /recall the split-leakage notes from the last two weeks.
@@ -56,7 +56,7 @@ Recent work across chats is [`/recall`](../skills/recall/SKILL.md). One named br
 
 [`/reframe`](../skills/reframe/SKILL.md) teaches 8 to 12 ranked terms with links it has opened, borrows words from neighboring fields, and rewrites your description.
 
-Send a rewrite with [`/elensho-mode`](../skills/elensho-mode/SKILL.md) when the wording is right. [Design the change](./04-design.md) is the next step when the question is the shape of the code.
+Send a rewrite with [`/lab-mode`](../skills/lab-mode/SKILL.md) when the wording is right. [Design the change](./04-design.md) is the next step when the question is the shape of the code.
 
 Next: [Design the change](./04-design.md).
 

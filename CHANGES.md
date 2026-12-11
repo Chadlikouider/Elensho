@@ -8,15 +8,15 @@ Every change was committed in grouped commits on top of the untouched upstream b
 
 | Path (upstream → Elensho) | Decision | Reason / What changed |
 |---|---|---|
-| `skills/poteto-mode/SKILL.md` → `skills/elensho-mode/SKILL.md` | **Rename + Rewrite** | Renamed entry skill to `elensho-mode` targeting `lab-agent`. Added explicit Exploratory vs Paper-grade lifecycles, pre-flight smoke check rule, research pause gates (expensive compute jobs, deleting checkpoints/results, altering eval protocols), and updated the 14-principle index and 14-playbook list. |
-| `skills/poteto-mode/worker.md` → `skills/elensho-mode/worker.md` | **Rewrite** | Removed PR title/body/draft rules; added research stop conditions (expensive runs, deleting checkpoints/data, changing eval splits/metrics) and evidence-file pointers. |
+| `skills/poteto-mode/SKILL.md` → `skills/lab-mode/SKILL.md` | **Rename + Rewrite** | Renamed entry skill to `lab-mode` targeting `lab-agent`. Added explicit Exploratory vs Paper-grade lifecycles, pre-flight smoke check rule, research pause gates (expensive compute jobs, deleting checkpoints/results, altering eval protocols), and updated the 14-principle index and 14-playbook list. |
+| `skills/poteto-mode/worker.md` → `skills/lab-mode/worker.md` | **Rewrite** | Removed PR title/body/draft rules; added research stop conditions (expensive runs, deleting checkpoints/data, changing eval splits/metrics) and evidence-file pointers. |
 | `skills/poteto-mode/references/bugbot-triage.md` | **Delete** | Only used by the deleted PR babysitting workflow. |
 | `skills/poteto-mode/scripts/watch-pr/*`, `bootstrap.ts`, `package.json`, `bun.lock` | **Delete** | GitHub PR/stack polling CLI used only by deleted PR workflows. |
 | `skills/poteto-mode/scripts/worktree-audit.sh` | **Delete** | Deleted alongside the worktree-cleanup playbook. |
 | `skills/poteto-help/` → `skills/elensho-help/` (+ `references/prompting.md`, `references/recipes.md`) | **Rename + Rewrite** | Renamed to `elensho-help`. Removed deleted skills/playbooks, updated install/links for Elensho across Claude Code, Cursor, and Codex, and replaced product/PR prompt recipes with research workflows. |
 | `skills/setup-pstack/SKILL.md` → `skills/setup-elensho/SKILL.md` | **Rename + Rewrite** | Renamed to `setup-elensho` writing `~/.cursor/rules/elensho-models.mdc`. Removed optional prompts for deleted verification skills while keeping harness model-mapping mechanics intact. |
 
-## Playbooks (`skills/elensho-mode/playbooks/`)
+## Playbooks (`skills/lab-mode/playbooks/`)
 
 | Playbook | Decision | Reason / What changed |
 |---|---|---|
@@ -68,14 +68,14 @@ Every change was committed in grouped commits on top of the untouched upstream b
 | `technical-writing` | **Rewrite** | Rebuilt from scratch for academic CS writing (LaTeX papers, abstracts, method/evaluation sections, self-contained figure/table captions, limitations, rebuttals, talks, and code-to-notation alignment). |
 | `why` | **Rewrite** | Shifted historical record sources from PR discussions to git history, config diffs, `decisions.tsv` trails, experiment logs, and paper/lab notes. |
 | `architect` | **Keep** | Sketching types, signatures, and module boundaries transfers unchanged. |
-| `arena` | **Keep** (ref update) | Parallel competing attempts + cross-judge + grafting transfers unchanged; updated `elensho-models.mdc` and `elensho-mode` references. |
+| `arena` | **Keep** (ref update) | Parallel competing attempts + cross-judge + grafting transfers unchanged; updated `elensho-models.mdc` and `lab-mode` references. |
 | `bro` | **Keep** | Restating the last message in plain human language transfers unchanged. |
 | `how` | **Keep** | Read-only subsystem exploration transfers unchanged. |
 | `in-your-own-words` | **Keep** | Restating goal and problem before starting transfers unchanged. |
 | `reflect` | **Keep** | Mining a finished transcript for durable skill edits transfers unchanged. |
 | `reframe` | **Keep** | Teaching expert cross-field terminology with verified citations transfers unchanged. |
 | `sharpen` | **Keep** | Deepening a prompt with rawer sources and external checks transfers unchanged. |
-| `swarm` | **Keep** (ref update) | Parallel fan-out/aggregate transfers unchanged; updated `elensho-models.mdc` and `elensho-mode` references. |
+| `swarm` | **Keep** (ref update) | Parallel fan-out/aggregate transfers unchanged; updated `elensho-models.mdc` and `lab-mode` references. |
 | `tdd` | **Rewrite** | Rebuilt for Python/PyTorch/C++ research regression tests (analytical cases, naive references, `gradcheck`, microbatch/mask/leakage invariants, explicit tolerances and seeds, lifecycle skip criteria). |
 | `teach` | **Keep** | Progressive plain-English explanation with step-by-step diagrams transfers unchanged. |
 | `unslop` | **Keep** | Cutting AI writing tells transfers unchanged. |
@@ -113,11 +113,11 @@ Every change was committed in grouped commits on top of the untouched upstream b
 
 | Path | Decision | Reason / What changed |
 |---|---|---|
-| `agents/lab-agent.md` | **Rewrite** | Kept agent name `lab-agent`; updated routing target and instructions from `lab-mode` to `elensho-mode`. |
+| `agents/lab-agent.md` | **Rewrite** | Kept agent name `lab-agent` and `lab-mode` routing target; updated instructions for Elensho's research workflow style. |
 | `agents/comment-sicko.md` | **Delete** | Deleted alongside `no-comments`. |
 | `automations/` | **Keep (empty)** | Left empty on disk as requested. |
 | `docs/01-setup.md` .. `docs/06-verify-and-ship.md` | **Keep (empty)** | Left empty stubs in place as requested. |
-| `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json` | **Rewrite (minor)** | Updated plugin keywords (`pstack`/`lab-mode` → `elensho`/`elensho-mode`/`research`). |
+| `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json` | **Rewrite (minor)** | Updated plugin keywords (`pstack`/`lab-mode` → `elensho`/`lab-mode`/`research`). |
 | `README.md` | **Rewrite** | Updated overview, playbooks/skills/principles inventory, install instructions for Claude Code/Cursor/Codex, and attribution to poteto. |
 | `LICENSE` | **Added** | Added MIT License crediting Lauren Tan (poteto) and Kouider Chadli. |
 | `CHANGES.md` | **Added** | Recorded the complete decision log for every upstream file. |

@@ -39,10 +39,10 @@ On Cursor, run `/setup-elensho` once to configure per-role models and your reaso
 
 ## What is inside
 
-- **Entry mode:** `/elensho-mode` (routes delegated steps to `agents/lab-agent.md`), `/elensho-help`, and `/setup-elensho`.
-- **14 Playbooks** (`skills/elensho-mode/playbooks/`): `investigation`, `bug-fix`, `perf-issue`, `hillclimb`, `runtime-forensics`, `trace-forensics`, `feature`, `refactoring`, `prototype`, `authoring-a-skill`, `autonomous-run`, `session-pickup`, `pause-safely`, `multi-phase-plan`.
+- **Entry mode:** `/lab-mode` (routes delegated steps to `agents/lab-agent.md`), `/elensho-help`, and `/setup-elensho`.
+- **14 Playbooks** (`skills/lab-mode/playbooks/`): `investigation`, `bug-fix`, `perf-issue`, `hillclimb`, `runtime-forensics`, `trace-forensics`, `feature`, `refactoring`, `prototype`, `authoring-a-skill`, `autonomous-run`, `session-pickup`, `pause-safely`, `multi-phase-plan`.
 - **21 Workflow & Utility Skills:** `architect`, `arena`, `benchmark-checklist`, `blast-radius`, `bro`, `correct`, `figure-it-out`, `how`, `in-your-own-words`, `interrogate`, `recall`, `reflect`, `reframe`, `sharpen`, `show-me-your-work`, `swarm`, `tdd`, `teach`, `technical-writing`, `unslop`, `why`.
-- **14 Principles** (`skills/principle-*/`): core design, verification, delegation, and meta principles indexed directly inside `/elensho-mode`.
+- **14 Principles** (`skills/principle-*/`): core design, verification, delegation, and meta principles indexed directly inside `/lab-mode`.
 
 See [`CHANGES.md`](./CHANGES.md) for the full file-by-file record of what was kept, rewritten, renamed, or deleted from upstream `pstack`.
 

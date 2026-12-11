@@ -4,7 +4,7 @@ In this page you fix the shape of the code and the experiment before a paper-gra
 
 ## Sketch the boundary
 
-[Feature](../skills/elensho-mode/playbooks/feature.md) runs this step for paper-grade code that crosses a function boundary.
+[Feature](../skills/lab-mode/playbooks/feature.md) runs this step for paper-grade code that crosses a function boundary.
 
 ```text
 /architect the paper-grade loader and loss. name the tensor shapes, the reduction axis, and who owns the train/val split.
@@ -24,7 +24,7 @@ Use this when one sketch would lock the reduction.
 
 ## Design the campaign
 
-Large, cross-cutting, unattended, or unmatched work inside [`/elensho-mode`](../skills/elensho-mode/SKILL.md) routes here. [Lab mode](./02-lab-mode.md) lists the narrower routes.
+Large, cross-cutting, unattended, or unmatched work inside [`/lab-mode`](../skills/lab-mode/SKILL.md) routes here. [Lab mode](./02-lab-mode.md) lists the narrower routes.
 
 ```text
 /figure-it-out paper-grade. plan the harness, the method, and the ablations. done when each phase has a local pre-flight and a compute gate. test split stays sealed.
@@ -48,10 +48,10 @@ Name the principle in the prompt (`apply exhaust the design space`) or open the 
 [Build the lever](../skills/principle-build-the-lever/SKILL.md) turns repeated hand work into a script you can rerun. [Minimize reader load](../skills/principle-minimize-reader-load/SKILL.md) rejects a shape a co-author cannot trace.
 
 ```text
-/elensho-mode exploratory. compare two loss reductions on one toy batch in scratch/. same seed. done when each loss is printed beside a hand-computed value.
+/lab-mode exploratory. compare two loss reductions on one toy batch in scratch/. same seed. done when each loss is printed beside a hand-computed value.
 ```
 
-That matches [Prototype](../skills/elensho-mode/playbooks/prototype.md), the two-or-three cheap variants [Exhaust the design space](../skills/principle-exhaust-the-design-space/SKILL.md) asks for before a paper-grade build.
+That matches [Prototype](../skills/lab-mode/playbooks/prototype.md), the two-or-three cheap variants [Exhaust the design space](../skills/principle-exhaust-the-design-space/SKILL.md) asks for before a paper-grade build.
 
 Next: [Build and clean](./05-build-and-clean.md).
 

@@ -1,12 +1,12 @@
 ---
 name: elensho-help
-description: Guides users through Elensho setup, /elensho-mode, and picking the skill, playbook, or principle for a research task. Type /elensho-help with a question.
+description: Guides users through Elensho setup, /lab-mode, and picking the skill, playbook, or principle for a research task. Type /elensho-help with a question.
 disable-model-invocation: true
 ---
 
 # Elensho help
 
-Answer questions about Elensho, give a ready-to-send prompt, and link the source file. Do not start the work on a help question (let the user spend tokens by sending the prompt). If the message actually asks for work ("use elensho to debug this loss spike"), read [`elensho-mode`](../elensho-mode/SKILL.md) and execute it.
+Answer questions about Elensho, give a ready-to-send prompt, and link the source file. Do not start the work on a help question (let the user spend tokens by sending the prompt). If the message actually asks for work ("use elensho to debug this loss spike"), read [`lab-mode`](../lab-mode/SKILL.md) and execute it.
 
 Read any target file before quoting it and trust it over this map. If a local plugin link is not clickable, link `https://github.com/Chadlikouider/elensho/blob/main/<path>`.
 
@@ -15,7 +15,7 @@ Read any target file before quoting it and trust it over this map. If a local pl
 Infer the topic from the message. If unclear, ask one multiple-choice question and answer only what they pick:
 
 - Get set up
-- Start a task with `/elensho-mode`
+- Start a task with `/lab-mode`
 - Pick a skill for a situation
 - Fix a run that went wrong
 - Adapt Elensho to my lab
@@ -26,21 +26,21 @@ On Cursor, if `~/.cursor/rules/elensho-models.mdc` is missing and it matters (ne
 
 1. Install Elensho per the [README](../../README.md) (Claude Code, Codex, or Cursor).
 2. On Cursor, run [`/setup-elensho`](../setup-elensho/SKILL.md) to set budget and per-role models (applies to new chats).
-3. Start a task with `/elensho-mode`, stating goal, lifecycle (exploratory vs paper-grade), and a pass/fail check. Offer prompt help via [`references/prompting.md`](references/prompting.md).
+3. Start a task with `/lab-mode`, stating goal, lifecycle (exploratory vs paper-grade), and a pass/fail check. Offer prompt help via [`references/prompting.md`](references/prompting.md).
 
-Only `/setup-elensho` loads from natural language; other skills load on invocation. To cut token cost, rerun `/setup-elensho` with a smaller budget or `inherit-parent`, shorten `arena`/`interrogate` panel lists, and keep scratch tasks exploratory. In Claude Code, prefix commands with `/elensho:` (e.g., `/elensho:elensho-mode`); Cursor-only features (Custom Modes, `/loop`) degrade cleanly in Claude Code and Codex.
+Only `/setup-elensho` loads from natural language; other skills load on invocation. To cut token cost, rerun `/setup-elensho` with a smaller budget or `inherit-parent`, shorten `arena`/`interrogate` panel lists, and keep scratch tasks exploratory. In Claude Code, prefix commands with `/elensho:` (e.g., `/elensho:lab-mode`); Cursor-only features (Custom Modes, `/loop`) degrade cleanly in Claude Code and Codex.
 
-## Start a task with `/elensho-mode`
+## Start a task with `/lab-mode`
 
-`/elensho-mode` sets exploratory vs paper-grade rigor, picks a playbook, copies steps into the todo list, and invokes sub-skills and `lab-agent` as needed. State goal, lifecycle, and done check (see [`references/prompting.md`](references/prompting.md)). On Cursor, Enter attaches `/elensho-mode` for one turn; Option+Enter (Mac) or Alt+Enter (Windows) activates a persistent Custom Mode. Say "new task" mid-chat to match a fresh playbook.
+`/lab-mode` sets exploratory vs paper-grade rigor, picks a playbook, copies steps into the todo list, and invokes sub-skills and `lab-agent` as needed. State goal, lifecycle, and done check (see [`references/prompting.md`](references/prompting.md)). On Cursor, Enter attaches `/lab-mode` for one turn; Option+Enter (Mac) or Alt+Enter (Windows) activates a persistent Custom Mode. Say "new task" mid-chat to match a fresh playbook.
 
 ## Pick a skill
 
-Default to `/elensho-mode`; name a skill directly for a focused pass. Read the skill before recommending it and give one example prompt.
+Default to `/lab-mode`; name a skill directly for a focused pass. Read the skill before recommending it and give one example prompt.
 
 | The user wants to | Skill |
 |---|---|
-| Run a research coding or analysis task with scaled rigor | [`/elensho-mode`](../elensho-mode/SKILL.md) |
+| Run a research coding or analysis task with scaled rigor | [`/lab-mode`](../lab-mode/SKILL.md) |
 | Check the agent understood the goal before starting | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |
 | Rewrite a prompt deeper (rawer data, expert methods, outside check) | [`/sharpen`](../sharpen/SKILL.md) |
 | Learn expert cross-field terminology with verified links | [`/reframe`](../reframe/SKILL.md) |
@@ -75,19 +75,19 @@ Close calls:
 
 ## Playbooks and principles
 
-Playbooks live inside `/elensho-mode` (no slash commands) and are selected from the task description: Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Authoring a skill, Autonomous run, Session pickup, Pause safely, Multi-phase plan.
+Playbooks live inside `/lab-mode` (no slash commands) and are selected from the task description: Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Authoring a skill, Autonomous run, Session pickup, Pause safely, Multi-phase plan.
 
-Principles are 14 one-rule skills (`principle-*`) indexed in `/elensho-mode`; steer by name ("apply explain the number") or invoke `/principle-<name>`.
+Principles are 14 one-rule skills (`principle-*`) indexed in `/lab-mode`; steer by name ("apply explain the number") or invoke `/principle-<name>`.
 
 ## Fix a run that went wrong
 
 | Symptom | Fix |
 |---|---|
-| Mode stopped applying after a few turns | On Cursor use Custom Mode (Option/Alt+Enter), or prefix tasks with `/elensho-mode`. |
+| Mode stopped applying after a few turns | On Cursor use Custom Mode (Option/Alt+Enter), or prefix tasks with `/lab-mode`. |
 | New question treated as continuation | Say "new task" or note the turn needs no mode. |
 | New model rule had no effect | `~/.cursor/rules/elensho-models.mdc` applies only to new chats. |
 | Agent over-engineered a scratch script | State "exploratory, throwaway" up front, or use Prototype. |
-| Agent launched/planned a costly run unasked | Cite `/elensho-mode`'s pre-flight check and `principle-never-block-on-the-human` pause gates. |
+| Agent launched/planned a costly run unasked | Cite `/lab-mode`'s pre-flight check and `principle-never-block-on-the-human` pause gates. |
 | Single-seed win or unprofiled speedup claimed | Run `/benchmark-checklist` or "apply explain the number". |
 | Success claimed from exit code 0 | Ask for real outputs, curves, or artifacts (`principle-prove-it-works`). |
 
@@ -96,7 +96,7 @@ More steers: [`references/prompting.md`](references/prompting.md).
 ## Adapt Elensho to your lab
 
 - [`/reflect`](../reflect/SKILL.md): turn session lessons into skill edits.
-- `/elensho-mode write a skill for <workflow>`: runs Authoring a skill.
+- `/lab-mode write a skill for <workflow>`: runs Authoring a skill.
 - [`/correct`](../correct/SKILL.md): encode recurring repo mistakes in code/checks.
 
 ## Reply

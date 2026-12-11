@@ -12,7 +12,7 @@ Open a todolist with one entry per phase (Frame, Fan out, Aggregate, Report) bef
 
 1. State the done predicate and required artifact or report.
 2. Pick the shape: partition into slices, race N workers on identical briefs, or mix both. For races/mixed shapes, declare `first pass`, `rank all`, or `best-of` up front.
-3. Read `swarm workers` from `~/.cursor/rules/elensho-models.mdc` (default: `claude-opus-5-5-high-fast`; omit `model` for `auto` or `inherit-parent`). On slug rejection, fall back to the default, then the closest valid same-family slug from the error message, and note it. For model races, name each arm's model up front. Set reasoning levels per **elensho-mode**'s Subagents section.
+3. Read `swarm workers` from `~/.cursor/rules/elensho-models.mdc` (default: `claude-opus-5-5-high-fast`; omit `model` for `auto` or `inherit-parent`). On slug rejection, fall back to the default, then the closest valid same-family slug from the error message, and note it. For model races, name each arm's model up front. Set reasoning levels per **lab-mode**'s Subagents section.
 4. Give each writing worker its own writable output. When verifying or measuring commits, name exact SHAs in every brief (plus sample count, sample definition, and order for measurements) and require workers to echo them back.
 
 ## Phase B: Fan out

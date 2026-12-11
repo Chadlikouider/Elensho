@@ -45,7 +45,7 @@ Every real slug must be detected and `<= xhigh`; `inherit-parent` and `auto` alw
 
 ### 5. Write the rule
 
-Overwrite `~/.cursor/rules/elensho-models.mdc` idempotently with `alwaysApply: true`, `# defaults: 3`, `# budget`, and every role line matching `elensho-mode`:
+Overwrite `~/.cursor/rules/elensho-models.mdc` idempotently with `alwaysApply: true`, `# defaults: 3`, `# budget`, and every role line matching `lab-mode`:
 
 ```
 ---
